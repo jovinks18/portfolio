@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState, type SyntheticEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaEnvelope, FaInstagram, FaRegFileLines } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaEnvelope, FaRegFileLines } from "react-icons/fa6";
+import { SiSubstack } from "react-icons/si";
 
 /** Brand icon for each Connect link, keyed by its label. */
 const contactIcon: Record<string, ReactNode> = {
   Email: <FaEnvelope aria-hidden />,
   LinkedIn: <FaLinkedinIn aria-hidden />,
   GitHub: <FaGithub aria-hidden />,
-  Instagram: <FaInstagram aria-hidden />,
+  Substack: <SiSubstack aria-hidden />,
   Resume: <FaRegFileLines aria-hidden />,
 };
 
@@ -26,7 +27,7 @@ const compactExperienceRoles: Record<string, string> = {
  * free Access Key, and paste it below. Until you do, this does nothing and
  * the resume still opens normally.
  */
-const RESUME_NOTIFY_KEY = "d07c9802-9612-4513-b777-116896613ff0"; // EDIT
+const RESUME_NOTIFY_KEY = WEB3FORMS_KEY; // edit in lib/web3forms.ts
 function pingResumeOpen() {
   if (!RESUME_NOTIFY_KEY || RESUME_NOTIFY_KEY.startsWith("YOUR_")) return;
   try {
@@ -40,13 +41,14 @@ function pingResumeOpen() {
         `Came from: ${document.referrer || "direct / unknown"}\n` +
         `Device: ${navigator.userAgent}`
     );
-    navigator.sendBeacon?.("https://api.web3forms.com/submit", fd);
+    navigator.sendBeacon?.(WEB3FORMS_ENDPOINT, fd);
   } catch {
     /* never block the resume from opening */
   }
 }
 import { profile, experience, projects, contact, educationCards } from "@/data/portfolioData";
 import ToolMarquee from "./ToolMarquee";
+import { WEB3FORMS_ENDPOINT, WEB3FORMS_KEY } from "@/lib/web3forms";
 
 /**
  * Image sources — chiaroscuro: dark Baroque paintings (public domain, Wikimedia).

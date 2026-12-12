@@ -9,6 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Bento theme — values flip with the light/dark toggle (see globals.css)
+        bn: {
+          bg: "var(--bn-bg)",
+          tile: "var(--bn-tile)",
+          raised: "var(--bn-raised)",
+          line: "var(--bn-line)",
+          fg: "var(--bn-fg)",
+          muted: "var(--bn-muted)",
+          faint: "var(--bn-faint)",
+          accent: "var(--bn-accent)",
+          invert: "var(--bn-invert)",
+          "invert-fg": "var(--bn-invert-fg)",
+        },
         cream: {
           50: "#FBF8F3",
           100: "#F6F1E8",

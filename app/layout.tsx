@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, DM_Sans, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
+import BentoThemeProvider from "@/components/bento/ThemeProvider";
+import { DEFAULT_LOOK, DEFAULT_LOOK_STYLE, LOOK_SCRIPT } from "@/lib/lumia";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -41,13 +43,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
+      data-skin={DEFAULT_LOOK.skin}
+      style={DEFAULT_LOOK_STYLE}
       className={`${display.variable} ${body.variable} ${condensed.variable} ${grotesk.variable}`}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        {children}
+        <BentoThemeProvider>{children}</BentoThemeProvider>
       </body>
     </html>
   );

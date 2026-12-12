@@ -2,7 +2,8 @@
 
 import { useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { SiSubstack } from "react-icons/si";
 import type { IconType } from "react-icons";
 
 // ── Nav rows ────────────────────────────────────────────────────────
@@ -83,8 +84,8 @@ const floatItems: FloatItem[] = [
     duration: 7.5,
   },
   {
-    row: 4, // Socials — Instagram
-    content: { kind: "icon", Icon: FaInstagram, label: "Instagram", color: "#E1306C" },
+    row: 4, // Socials — Substack
+    content: { kind: "icon", Icon: SiSubstack, label: "Substack", color: "#FF6719" },
     className: "right-[3%] bottom-[10%]",
     rotate: 2,
     duration: 8.2,

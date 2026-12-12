@@ -2,6 +2,11 @@ import { expect, test } from "@playwright/test";
 
 const internalRoutes = [
   "/",
+  "/cinematic",
+  "/work",
+  "/workflows",
+  "/education",
+  "/projects",
   "/home",
   "/minimal",
   "/work/legali-ai",
@@ -87,7 +92,7 @@ test("skip link is the first keyboard stop", async ({ page }) => {
 test("cinematic page has one main heading and hierarchical section headings", async ({
   page,
 }) => {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/cinematic", { waitUntil: "domcontentloaded" });
 
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("h2#education-heading")).toHaveCount(1);
@@ -106,15 +111,15 @@ test("home section navigation uses real anchors", async ({ page }) => {
 
 test("reduced-motion preference enables native cinematic layout", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/", { waitUntil: "load" });
+  await page.goto("/cinematic", { waitUntil: "load" });
 
   await expect(page.locator("main.cine")).toHaveAttribute("data-motion", "reduced");
   await expect(page.locator(".panel .stage").first()).toHaveCSS("position", "relative");
   await expect(page.locator(".panel .stage").first()).toHaveCSS("transform", "none");
 });
 
-test("internal work links point to every work route", async ({ page }) => {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+test("cinematic work links point to every work route", async ({ page }) => {
+  await page.goto("/cinematic", { waitUntil: "domcontentloaded" });
 
   for (const route of internalRoutes.filter((route) => route.startsWith("/work/"))) {
     await expect(page.locator(`a[href="${route}"]`)).toHaveCount(1);
@@ -122,7 +127,7 @@ test("internal work links point to every work route", async ({ page }) => {
 });
 
 test("cinematic experience rows keep details concise", async ({ page }) => {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/cinematic", { waitUntil: "domcontentloaded" });
 
   for (const entry of experienceEntries) {
     const link = page.locator(`#work a[href="${entry.route}"]`);
@@ -179,7 +184,7 @@ test("every project CTA points to its confirmed GitHub repository", async ({ pag
 });
 
 test("cinematic project folders expose the correct GitHub CTA", async ({ page }) => {
-  await page.goto("/", { waitUntil: "load" });
+  await page.goto("/cinematic", { waitUntil: "load" });
 
   for (const [project, repository] of projectRepositories) {
     const folder = page.getByRole("button", { name: project, exact: true });
@@ -201,4 +206,213 @@ test("cinematic project folders expose the correct GitHub CTA", async ({ page })
       page.locator(`.folder-detail a[href="${repository}"]`)
     ).toHaveCount(1);
   }
+});
+
+test("bento home has one h1, primary nav, and links to the current role", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveText("Jovin Sivakumar");
+  for (const href of ["/", "/work", "/projects"]) {
+    await expect(page.locator(`nav[aria-label="Primary"] a[href="${href}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('nav[aria-label="Primary"] a[aria-current="page"]')).toHaveText("All");
+  await expect(page.locator('a[href="/work/legali-ai"]')).toHaveCount(1);
+  await expect(page.locator('a[href="/projects/linea"]')).toHaveCount(1);
+  await expect(page.locator("form[aria-labelledby=contact-heading]")).toHaveCount(1);
+});
+
+test("theme button toggles between dark and light", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+});
+
+test("work timeline selects a role and links to its detail page", async ({ page }) => {
+  await page.goto("/work", { waitUntil: "load" });
+
+  await expect(page.getByRole("tab")).toHaveCount(experienceEntries.length);
+  const current = experienceEntries[0];
+  await expect(page.getByRole("tab", { selected: true })).toContainText(current.company);
+  await expect(page.locator("#role-panel a")).toHaveAttribute("href", current.route);
+
+  for (const entry of experienceEntries) {
+    await page.getByRole("tab", { name: new RegExp(entry.company) }).click();
+    await expect(page.getByRole("tab", { selected: true })).toContainText(entry.company);
+    await expect(page.locator("#role-panel")).toContainText(entry.role);
+    await expect(page.locator("#role-panel")).toContainText(entry.period);
+    await expect(page.locator("#role-panel a")).toHaveAttribute("href", entry.route);
+  }
+});
+
+test("project cards open detail pages that answer what, why, and how", async ({ page }) => {
+  for (const [project, repository] of projectRepositories) {
+    await page.goto("/projects", { waitUntil: "domcontentloaded" });
+    const card = page.locator("main a", { hasText: project }).first();
+    const href = await card.getAttribute("href");
+    expect(href).toMatch(/^\/projects\/[a-z0-9-]+$/);
+    await page.goto(href!, { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(project);
+    await expect(page.getByRole("heading", { name: "What is it?" })).toBeVisible();
+    await expect(page.locator(`a[href="${repository}"]`)).toHaveCount(1);
+  }
+});
+
+test("world map opens a photo dialog for each city", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+
+  const cities = page.locator('button[aria-haspopup="dialog"]');
+  await expect(cities).toHaveCount(6);
+
+  await page.getByRole("button", { name: "Paris", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Paris" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("EDHEC");
+
+  await dialog.getByRole("button", { name: /Prague →/ }).click();
+  await expect(page.getByRole("dialog", { name: "Prague" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("work timeline lists the most recent role first", async ({ page }) => {
+  await page.goto("/work", { waitUntil: "load" });
+
+  const tabs = page.getByRole("tab");
+  for (let i = 0; i < experienceEntries.length; i++) {
+    await expect(tabs.nth(i)).toContainText(experienceEntries[i].company);
+    await expect(tabs.nth(i)).not.toContainText(/\d+ (mos|yrs)/);
+  }
+  await expect(page.locator("#projects-heading")).toHaveCount(0);
+
+  // Lumia (default): a pivot, selected tab full strength, the rest dimmed.
+  const opacities = await tabs.evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+  expect(opacities[0]).toBe("1");
+  expect(opacities.slice(1).every((o) => Number(o) < 1)).toBe(true);
+  await tabs.nth(1).click();
+  await expect(page.getByRole("tabpanel")).toContainText(experienceEntries[1].company.split(" ")[0]);
+
+  // Classic: equal-size tabs.
+  await page.evaluate(() => localStorage.setItem("look", JSON.stringify({ skin: "classic", accent: "#0050EF", on: "#ffffff" })));
+  await page.reload({ waitUntil: "load" });
+  const widths = await tabs.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+  expect(new Set(widths).size).toBe(1);
+});
+
+test("music tile falls back to static text when Last.fm is not set up", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+
+  const status = await page.request.get("/api/now-playing");
+  const body = await status.json();
+  if (body.configured) test.skip(true, "Last.fm is configured on this machine");
+
+  await expect(page.getByText("On repeat", { exact: true })).toBeVisible();
+});
+
+test("intro triage game can be played with buttons and keys", async ({ page }) => {
+  await page.goto("/");
+  const game = page.getByRole("region", { name: /chief of staff simulator/i });
+  await game.getByRole("button", { name: "Try my job" }).click();
+  const inbox = game.getByText(/^Inbox/);
+  await expect(inbox).toBeVisible();
+  await game.getByRole("button", { name: /Ship/ }).click();
+  await page.keyboard.press("ArrowLeft");
+  await expect(game.getByRole("button", { name: /Kill/ })).toBeVisible();
+});
+
+test("work page shows life updates newest first instead of leadership", async ({ page }) => {
+  await page.goto("/work");
+  await expect(page.getByRole("heading", { name: "Life updates" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Leadership" })).toHaveCount(0);
+  const dates = await page.locator("section[aria-labelledby=updates-heading] ol time").evaluateAll((els) =>
+    els.map((el) => el.getAttribute("datetime") ?? ""),
+  );
+  expect(dates.length).toBeGreaterThan(0);
+  expect([...dates].sort().reverse()).toEqual(dates);
+});
+
+test("workflows page shows ten workflows with labelled tool logos", async ({ page }) => {
+  await page.goto("/workflows");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Workflows");
+  const cards = page.locator("main article");
+  await expect(cards).toHaveCount(10);
+  for (let i = 0; i < 10; i++) {
+    const card = cards.nth(i);
+    await expect(card.getByText("Fixes", { exact: true })).toBeVisible();
+    await expect(card.getByText("How", { exact: true })).toBeVisible();
+    await expect(card.getByText("Result:")).toBeVisible();
+    expect(await card.getByRole("img", { name: / logo$/ }).count()).toBeGreaterThan(1);
+  }
+  await expect(page.getByRole("img", { name: /placeholder/ })).toHaveCount(0);
+  const broken = await page.locator("main img").evaluateAll((imgs) =>
+    (imgs as HTMLImageElement[]).filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src),
+  );
+  expect(broken).toEqual([]);
+  await expect(page.locator('nav[aria-label="Primary"] a[aria-current="page"]')).toHaveText("Workflows");
+});
+
+test("the site starts on Lumia and visitors can choose any tile colour or Classic", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  const html = page.locator("html");
+  const tile = page.locator(".bn-tile").first();
+  await expect(html).toHaveAttribute("data-skin", "lumia");
+  await expect(tile).toHaveCSS("background-color", "rgb(0, 80, 239)");
+  await page.getByRole("button", { name: "Change style and colour" }).click();
+  const panel = page.getByRole("group", { name: "Style and colour" });
+  await expect(panel).toBeInViewport({ ratio: 1 });
+
+  // Classic is remembered too; picking a colour switches Lumia back on.
+  await panel.getByRole("button", { name: "Classic" }).click();
+  await page.reload({ waitUntil: "load" });
+  await expect(html).toHaveAttribute("data-skin", "classic");
+  await page.getByRole("button", { name: "Change style and colour" }).click();
+  // Dark colours get white text.
+  await panel.getByRole("button", { name: "Crimson" }).click();
+  await expect(html).toHaveAttribute("data-skin", "lumia");
+  await expect(tile).toHaveCSS("background-color", "rgb(162, 0, 37)");
+  await expect(tile.locator("h1")).toHaveCSS("color", "rgb(255, 255, 255)");
+
+  // Any custom colour works too; light colours get black text.
+  await panel.getByLabel("Any other colour").fill("#ffe0f0");
+  await expect(tile).toHaveCSS("background-color", "rgb(255, 224, 240)");
+  await expect(tile.locator("h1")).toHaveCSS("color", "rgb(0, 0, 0)");
+
+  // The choice is remembered across pages, and Classic turns it off.
+  await page.goto("/work", { waitUntil: "load" });
+  await expect(page.locator(".bn-tile").first()).toHaveCSS("background-color", "rgb(255, 224, 240)");
+  await page.getByRole("button", { name: "Change style and colour" }).click();
+  await page.getByRole("button", { name: "Classic" }).click();
+  await expect(html).toHaveAttribute("data-skin", "classic");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("group", { name: "Style and colour" })).toHaveCount(0);
+});
+
+test("education tile opens the study map timeline, oldest stop first", async ({ page }) => {
+  await page.goto("/");
+  const tile = page.getByRole("link", { name: /^Education/ });
+  await expect(tile).toContainText("Education");
+  await tile.click();
+  // First visit compiles the route on the dev server, which can be slow.
+  await expect(page).toHaveURL(/\/education$/, { timeout: 20_000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/education/i);
+
+  const stops = page.locator("ol > li");
+  await expect(stops).toHaveCount(3);
+  await expect(stops.nth(0)).toContainText("2018–2022");
+  await expect(stops.nth(0)).toContainText("Lovely Professional University");
+  await expect(stops.nth(1)).toContainText("EDHEC Business School");
+  await expect(stops.nth(1)).toContainText("SKKU GSB");
+  await expect(stops.nth(2)).toContainText("UC Berkeley Haas");
+
+  // Scrolling to the last stop moves the map and reveals every city pin.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect
+    .poll(() => page.locator("svg.fixed g").evaluateAll((gs) => gs.map((g) => (g as SVGGElement).style.opacity)))
+    .toEqual(["1", "1", "1", "1"]);
 });

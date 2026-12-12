@@ -1005,114 +1005,6 @@
   opacity: 0.6;
 }
 
-/* --- Experience deep-dive page (/work/[slug]) --- */
-.work-detail {
-  min-height: 100dvh;
-  background: #14110e;
-  color: #f4efe6;
-  padding: clamp(2rem, 6vw, 5rem);
-  font-family: var(--font-grotesk), system-ui, sans-serif;
-}
-.work-detail-inner {
-  max-width: 760px;
-  margin: 0 auto;
-}
-.work-back {
-  color: #f4efe6;
-  opacity: 0.7;
-  text-decoration: none;
-  font-size: 0.95rem;
-}
-.work-back:hover {
-  opacity: 1;
-}
-.work-kicker {
-  margin-top: 2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.8rem;
-  opacity: 0.6;
-}
-.work-detail h1 {
-  font-family: var(--font-condensed), "Barlow Condensed", sans-serif;
-  text-transform: uppercase;
-  font-weight: 900;
-  line-height: 0.9;
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  margin-top: 0.4rem;
-}
-.work-role {
-  font-size: 1.1rem;
-  opacity: 0.8;
-  margin-top: 0.5rem;
-}
-.work-lead {
-  font-size: 1.15rem;
-  line-height: 1.6;
-  margin-top: 1.5rem;
-  opacity: 0.92;
-}
-.work-detail h2 {
-  font-family: var(--font-condensed), "Barlow Condensed", sans-serif;
-  text-transform: uppercase;
-  font-weight: 900;
-  font-size: 1.5rem;
-  margin-top: 2.5rem;
-}
-.work-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  margin-top: 1rem;
-}
-.work-cols h2 {
-  margin-top: 2rem;
-  margin-bottom: 0.25rem;
-}
-@media (max-width: 640px) {
-  .work-cols {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-}
-.work-bullets {
-  margin-top: 1rem;
-  padding-left: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.work-bullets li {
-  font-size: 1.05rem;
-  line-height: 1.5;
-}
-.work-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 2rem;
-}
-.work-tags span {
-  font-size: 0.8rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid rgba(244, 239, 230, 0.3);
-  border-radius: 999px;
-}
-.work-detail-foot {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(244, 239, 230, 0.15);
-}
-.work-detail-foot a {
-  color: #f4efe6;
-  text-decoration: none;
-  opacity: 0.8;
-}
-.work-detail-foot a:hover {
-  opacity: 1;
-}
 
 /* ───────────────────────────────────────────────────────────────
    POLISH PASS (redesign-skill audit): accessibility + tactile feel
@@ -1213,5 +1105,372 @@
     min-height: 100dvh;
     transform: none;
     will-change: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Bento layout (/, /work, /projects, /notes)                          */
+/* ------------------------------------------------------------------ */
+:root {
+  --bn-bg: #0a0a0b;
+  --bn-tile: #151516;
+  --bn-raised: #1d1d1f;
+  --bn-line: rgba(255, 255, 255, 0.07);
+  --bn-fg: #ededee;
+  --bn-muted: #9a9aa0;
+  --bn-faint: #5f5f66;
+  --bn-accent: #34d399;
+  --bn-invert: #f4f4f5;
+  --bn-invert-fg: #111113;
+  --bn-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --bn-grain-opacity: 0.07;
+}
+[data-theme="light"] {
+  --bn-bg: #f2f2f3;
+  --bn-tile: #ffffff;
+  --bn-raised: #f6f6f7;
+  --bn-line: rgba(0, 0, 0, 0.08);
+  --bn-fg: #18181b;
+  --bn-muted: #626269;
+  --bn-faint: #a1a1aa;
+  --bn-accent: #059669;
+  --bn-invert: #18181b;
+  --bn-invert-fg: #fafafa;
+  --bn-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.04);
+  --bn-grain-opacity: 0.05;
+}
+
+body:has(.bento-root) {
+  background: var(--bn-bg);
+  background-image: none;
+  color: var(--bn-fg);
+}
+.bento-root ::selection {
+  background: var(--bn-accent);
+  color: var(--bn-bg);
+}
+
+.bn-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--bn-line);
+  background-color: var(--bn-tile);
+  box-shadow: var(--bn-shadow);
+}
+
+/* Matte finish: a fine, static film grain over every tile. It sits on a
+   pseudo-element under the tile's content, so text stays crisp. */
+.bn-tile,
+.bn-matte {
+  isolation: isolate;
+}
+.bn-tile::before,
+.bn-matte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--bn-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Fine grid texture used inside a few tiles */
+.bn-grid {
+  background-image: linear-gradient(var(--bn-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bn-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+
+.bn-dots {
+  background-image: radial-gradient(var(--bn-line) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.bn-input {
+  width: 100%;
+  background: transparent;
+  color: var(--bn-fg);
+  font-size: 0.875rem;
+  outline: none;
+}
+.bn-input::placeholder {
+  color: var(--bn-faint);
+}
+
+.bento-root a:focus-visible,
+.bento-root button:focus-visible,
+.bento-root input:focus-visible,
+.bento-root textarea:focus-visible {
+  outline: 2px solid var(--bn-accent);
+  outline-offset: 2px;
+}
+
+@keyframes bn-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.bn-marquee {
+  animation: bn-marquee 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bn-marquee {
+    animation: none;
+  }
+}
+
+@keyframes bn-eq {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+/* Intro triage game */
+@keyframes bn-fly-var {
+  to {
+    transform: translate(var(--fx), var(--fy)) rotate(var(--fr));
+    opacity: 0;
+  }
+}
+@keyframes bn-pop {
+  0% { opacity: 0; transform: translate(-50%, 4px); }
+  20% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -6px); }
+}
+@keyframes bn-pop-in {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes bn-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--cx), calc(var(--cy) + 140px)) rotate(var(--cr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento-root [class*="animate-[bn-fly-var"] { animation-duration: 1ms; }
+  .bento-root [class*="animate-[bn-pop-in"] { animation: none; }
+  .bn-confetti { display: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Lumia look: flat, square, single-colour tiles. Switched on by       */
+/* components/bento/LookPicker.tsx; works with dark and light.         */
+/* ------------------------------------------------------------------ */
+html[data-skin="lumia"] {
+  --lumia-page-fg: #ffffff;
+  --bn-bg: #000000;
+  --bn-tile: #1f1f1f;
+  --bn-raised: #333333;
+  --bn-line: rgba(255, 255, 255, 0.24);
+  --bn-fg: #ffffff;
+  --bn-muted: #c4c4c4;
+  --bn-faint: #a0a0a0;
+  --bn-accent: var(--lumia-accent);
+  --bn-invert: #ffffff;
+  --bn-invert-fg: #000000;
+  --bn-shadow: none;
+  --bn-grain-opacity: 0;
+}
+html[data-skin="lumia"][data-theme="light"] {
+  --lumia-page-fg: #000000;
+  --bn-bg: #ffffff;
+  --bn-tile: #f0f0f0;
+  --bn-raised: #dedede;
+  --bn-line: rgba(0, 0, 0, 0.24);
+  --bn-fg: #000000;
+  --bn-muted: #4a4a4a;
+  --bn-faint: #636363;
+  --bn-invert: #000000;
+  --bn-invert-fg: #ffffff;
+}
+/* Inside a tile everything is drawn in --lumia-on (black or white, whichever
+   reads on the chosen colour). Raised surfaces move away from the text
+   colour, so contrast only goes up. */
+html[data-skin="lumia"] .bento-root .bn-tile {
+  --bn-tile: var(--lumia-accent);
+  --bn-raised: color-mix(in srgb, var(--lumia-accent) 80%, var(--lumia-off));
+  --bn-line: color-mix(in srgb, var(--lumia-on) 28%, transparent);
+  --bn-fg: var(--lumia-on);
+  --bn-muted: var(--lumia-on);
+  --bn-faint: var(--lumia-on);
+  --bn-accent: var(--lumia-on);
+  --bn-invert: var(--lumia-on);
+  --bn-invert-fg: var(--lumia-accent);
+  --bn-kill: var(--lumia-on);
+  --bn-delegate: var(--lumia-on);
+  --bn-music: var(--lumia-on);
+  border-color: color-mix(in srgb, var(--lumia-accent) 88%, var(--lumia-on));
+}
+html[data-skin="lumia"] .bento-root :is(.bn-tile, [class*="rounded"]) {
+  border-radius: 0;
+}
+html[data-skin="lumia"] .bento-root {
+  font-family: "Segoe UI", "Segoe WP", "Helvetica Neue", Arial, sans-serif;
+}
+html[data-skin="lumia"] .bento-root :is(h1, h2, h3).font-display {
+  font-family: inherit;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+html[data-skin="lumia"] .bento-root .bn-map {
+  opacity: 0.45;
+}
+html[data-skin="lumia"] .bento-root .bn-tile ::selection {
+  background: var(--lumia-on);
+  color: var(--lumia-accent);
+}
+html[data-skin="lumia"] .bento-root :focus-visible {
+  outline-color: var(--lumia-page-fg);
+}
+html[data-skin="lumia"] .bento-root .bn-tile :focus-visible {
+  outline-color: var(--lumia-on);
+}
+html[data-skin="lumia"] .bento-root a.bn-tile:active {
+  transform: scale(0.96);
+}
+
+/* Metro type: page titles big and light, nav labels lowercase. */
+html[data-skin="lumia"] .bento-root .bn-page-title {
+  font-size: clamp(3rem, 10vw, 4.75rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+html[data-skin="lumia"] .bento-root .bn-section-title {
+  font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+  line-height: 1.1;
+}
+html[data-skin="lumia"] .bento-root nav[aria-label="Primary"] a {
+  text-transform: lowercase;
+}
+
+/* Pivot: the experience tabs as a Windows Phone pivot header. Big lowercase
+   company names; the ones not selected are dimmed (still 3:1 or better,
+   which large text needs). */
+html[data-skin="lumia"] .bento-root .bn-pivot {
+  display: flex;
+  gap: 1.75rem;
+}
+html[data-skin="lumia"] .bento-root .bn-pivot-tab {
+  flex: none;
+  gap: 0.125rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+html[data-skin="lumia"] .bento-root .bn-pivot-tab:hover {
+  opacity: 0.8;
+}
+html[data-skin="lumia"] .bento-root .bn-pivot-tab[aria-selected="true"] {
+  opacity: 1;
+}
+html[data-skin="lumia"] .bento-root .bn-pivot-hide {
+  display: none;
+}
+html[data-skin="lumia"] .bento-root .bn-pivot-name {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  overflow: visible;
+}
+
+/* Opening: page titles slide in from the right, then tiles swing in one
+   after another. --bn-i is each block's place among its siblings. */
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(2) { --bn-i: 1; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(3) { --bn-i: 2; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(4) { --bn-i: 3; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(5) { --bn-i: 4; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(6) { --bn-i: 5; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(7) { --bn-i: 6; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(8) { --bn-i: 7; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(9) { --bn-i: 8; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(10) { --bn-i: 9; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(11) { --bn-i: 10; }
+html[data-skin="lumia"] :where(.bento-root main) :nth-child(12) { --bn-i: 11; }
+@keyframes bn-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+/* Live tiles: the social icons flip to show their name. */
+/* Names shown under the school badges; in Lumia the badges flip to show
+   them instead (unless motion is reduced, when the line stays). */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="lumia"] .bn-classic-only {
+    display: none;
+  }
+}
+.bn-live-back {
+  display: none;
+}
+html[data-skin="lumia"] .bn-live {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+html[data-skin="lumia"] .bn-live > * {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+}
+html[data-skin="lumia"] .bn-live-back {
+  transform: rotateX(180deg);
+}
+@keyframes bn-tile-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-50deg);
+  }
+}
+@keyframes bn-live-flip {
+  0%,
+  42% {
+    transform: perspective(500px) rotateX(0);
+  }
+  50%,
+  92% {
+    transform: perspective(500px) rotateX(180deg);
+  }
+  100% {
+    transform: perspective(500px) rotateX(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="lumia"] .bento-root .bn-tile {
+    transform-origin: left center;
+    animation: bn-tile-in 0.45s cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+    animation-delay: calc(80ms + var(--bn-i, 0) * 45ms);
+  }
+  html[data-skin="lumia"] .bento-root .bn-intro {
+    animation: bn-enter-right 0.5s cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+    animation-delay: calc(var(--bn-i, 0) * 60ms);
+  }
+  html[data-skin="lumia"] .bento-root .bn-pivot-panel {
+    animation: bn-enter-right 0.35s cubic-bezier(0.1, 0.9, 0.2, 1) backwards;
+  }
+  html[data-skin="lumia"] .bn-live {
+    animation: bn-live-flip 10s ease-in-out infinite;
+  }
+  html[data-skin="lumia"] a:is(:hover, :focus-visible) > .bn-live {
+    animation-play-state: paused;
   }
 }

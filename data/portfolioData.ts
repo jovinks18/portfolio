@@ -24,9 +24,9 @@ export const intro = {
 
 export const profile = {
   name: "Jovin Sivakumar",
-  headline: "I work where customer problems, data, and product decisions meet.",
+  headline: "I build the systems that help early-stage teams decide faster.",
   subheadline:
-    "CS engineer turned business graduate, now focused on customer success, product operations, BI, and AI-native workflows for early-stage teams.",
+    "Computer Science engineer with a Master in Management from Berkeley Haas and EDHEC. I sit between customers, data and product, translating each into a language the others can act on.",
   statusChips: [
     { label: "Based in San Francisco", emoji: "📍" },
     { label: "UC Berkeley Haas", emoji: "🎓" },
@@ -92,19 +92,23 @@ export const experience = {
       emoji: "⚖️",
       tone: "clay" as Tone,
       slug: "legali-ai",
-      logo: "", // no logo file yet — shows a monogram. Drop one in /public/nav and set the path.
+      logo: "/nav/legali.png",
       dates: "May 2026–Present",
       period: "May 2026–Present · San Francisco, CA",
       summary: "7,000+ users · 2 AI pilots · 30% fewer follow-up delays",
       about:
-        "Legali AI is a Berkeley SkyDeck legaltech startup building AI-powered legal support for survivors. As Chief of Staff, I work across product, operations, and customer rollout—turning founder priorities and user feedback into shipped improvements, clearer ownership, and repeatable operating systems.",
+        "Legali AI (StartX S26) is a Berkeley SkyDeck legaltech startup building AI-powered legal support for survivors. As Chief of Staff, I work across product, operations, and customer rollout—turning founder priorities and user feedback into shipped improvements, clearer ownership, and repeatable operating systems.",
       tags: [
         "Chief of Staff",
+        "OKRs",
+        "Recruiting",
         "Product",
         "Operations",
         "Customer Rollout",
         "Automation",
         "AI",
+        "Claude + MCP",
+        "n8n",
         "Legaltech",
       ],
       details: [
@@ -113,8 +117,15 @@ export const experience = {
         "Built the Voice-of-Customer process that converted recurring user issues into prioritized product requirements and shipped improvements.",
         "Redesigned four recurring workflows and automated triage, ownership, escalation, and handoffs using Make and n8n.",
         "Translated founder priorities into clear owners, deadlines, decision points, and cross-functional execution plans.",
+        "Led company-wide goal-setting and weekly KPI reviews, and owned customer escalations.",
+        "Built Legali's agentic recruiting engine, screening 2,000+ applicants against role-specific rubrics for hiring-team review and supporting team growth to 20+ contributors.",
+        "Wrote Legali's first implementation playbook and standardized onboarding across 20+ white-label deployments of Lea.",
+        "Used Claude with MCP to check live project dependencies, with n8n routing blockers and flagging overdue decisions.",
       ],
       impact: [
+        "Raised quarterly OKR attainment from 0.3 to 0.5 and freed 20+ founder hours per week.",
+        "Shipped 50+ improvements across two AI products as the combined user base grew from 2,000 to 7,000+.",
+        "Cut partner rollout from four weeks to 10 days.",
         "Helped scale the AI product to 7,000+ users through rollout, feedback loops, and continuous product iteration.",
         "Reduced unresolved customer follow-up delays by 30% through clearer ownership and automated escalation.",
         "Shipped three product improvements from customer signal through requirements and release.",
@@ -128,25 +139,29 @@ export const experience = {
       emoji: "📊",
       tone: "dusk" as Tone,
       slug: "ab-inbev",
-      logo: "/nav/abinbev-logo.svg",
+      logo: "/nav/abinbev-mark.svg",
       dates: "Feb 2025–May 2025",
       period: "Feb 2025–May 2025 · Prague, Czechia",
       summary: "30+ users · 6 markets · 20+ reporting hours saved/month",
       about:
         "On AB InBev Europe's logistics team, I owned BI products used by operators across six markets—from stakeholder discovery and data validation through rollout and adoption.",
-      tags: ["Power BI", "SQL", "Python", "Excel", "KPI Dashboards", "Logistics"],
+      tags: ["Power BI", "SQL", "Python", "Excel", "KPI Dashboards", "Forecasting", "Data Governance", "Logistics"],
       details: [
         "Owned the Stock Age Index BI product end to end: requirements, data modeling, dashboard development, validation, rollout, and adoption.",
         "Interviewed stakeholders across eight teams to identify reporting bottlenecks and prioritize the product roadmap.",
         "Built recurring Power BI and SQL reporting used by 30+ logistics operators for weekly decisions.",
         "Automated Python extraction, reconciliation, and validation workflows that replaced manual spreadsheet work.",
         "Surfaced expiry risk across 300+ SKUs and translated findings into leadership-ready updates.",
+        "Ran SKU-level analysis of historical sales and forecast errors for the Canary Islands market.",
+        "Reported directly to the Zone Director and led self-service analytics enablement, standardizing dashboard metrics across markets.",
       ],
       impact: [
         "Saved more than 20 hours of manual reporting per month.",
         "Reduced manual data corrections by 50%.",
         "Delivered shared KPI visibility to 30+ users across six European markets.",
         "Enabled country teams and the Zone Director to identify stock-age risk earlier.",
+        "Improved demand forecast accuracy in the Canary Islands by 8 percentage points.",
+        "Restored 100% of critical reporting for 8 business teams within 3 hours by diagnosing cross-system failures and resolving upstream dependencies.",
       ],
     },
     {
@@ -155,19 +170,22 @@ export const experience = {
       emoji: "🤝",
       tone: "sage" as Tone,
       slug: "maki-people",
-      logo: "/nav/maki-logo.svg",
+      logo: "/nav/maki-mark.svg",
       dates: "Jul 2024–Jan 2025",
       period: "Jul 2024–Jan 2025 · Paris, France",
       summary: "7 enterprise accounts · 95% on-time go-live · 6 product improvements",
       about:
         "Maki People is a Series A HR-tech SaaS company. I managed onboarding and adoption across seven enterprise accounts while connecting customer friction with Product and Engineering priorities.",
-      tags: ["Customer Success", "Onboarding", "Activation", "Retention", "Voice of Customer", "HR Tech"],
+      tags: ["Customer Success", "Onboarding", "Activation", "Retention", "QBRs", "Intercom", "Voice of Customer", "HR Tech"],
       details: [
         "Managed onboarding and activation across seven enterprise accounts through go-live.",
         "Built implementation plans, tracked milestones and risks, and maintained a 95% on-time onboarding rate.",
         "Trained 20+ users and created walkthroughs, FAQs, onboarding playbooks, and reusable enablement materials.",
         "Ran Voice-of-Customer reviews and connected support conversations and usage data to product requirements.",
         "Supported renewals and multi-country expansion through adoption reporting, QBR preparation, and customer follow-up.",
+        "Partnered with HR leaders in quarterly business reviews to turn usage data and customer outcomes into account success plans and product priorities.",
+        "Built a customer feedback tagging system in Intercom to surface recurring issues for Product.",
+        "Redesigned the activation steps where users stalled after finding a 30% drop-off in the onboarding funnel.",
       ],
       impact: [
         "Maintained 95% on-time go-live across seven enterprise accounts.",
@@ -175,6 +193,8 @@ export const experience = {
         "Improved NPS by two points after identifying a 30% onboarding drop-off and driving fixes.",
         "Influenced six product improvements using customer conversations and usage analysis.",
         "Reduced customer handoff gaps by 40% through clearer ownership and standardized playbooks.",
+        "Advanced 5 renewal and expansion opportunities through QBRs and account success plans.",
+        "Cut onboarding time by 15% by redesigning the activation funnel.",
       ],
     },
     {
@@ -207,6 +227,26 @@ export const experience = {
    the outcome (impact) → the stack (tools) → links (github / live).
    `impact` is the one line recruiters scan for. `github` is the repo;
    leave `live` empty if there's no deployed demo. */
+export type Project = {
+  name: string;
+  /** URL of the detail page: /projects/<slug>. */
+  slug: string;
+  /** "Why I built it" on the detail page. */
+  why?: string;
+  /** "How it works" steps on the detail page. */
+  how?: string[];
+  emoji: string;
+  tone: Tone;
+  description: string;
+  impact: string;
+  /** Optional extra outcome lines, shown on the detail page. */
+  highlights?: string[];
+  tools: string[];
+  /** Leave both empty for projects with no public link. */
+  github: string;
+  live: string;
+};
+
 export const projects = {
   title: "Things I've built",
   kicker: "projects",
@@ -215,17 +255,54 @@ export const projects = {
   items: [
     {
       name: "Linea",
+      slug: "linea",
+      why: "Post-sales teams want AI help, but an agent acting on customer accounts without guardrails is a liability. Linea tests a narrower contract: the model proposes, policy decides, deterministic code executes, and a human supervises. Autonomy is earned per action type, not granted to \"the agent\" as a whole.",
+      how: [
+        "A customer message becomes a support case; deterministic triage spots blockers, urgency, and account-health impact.",
+        "Proposed actions (CSM tasks, product signals, health updates) run through an autonomy policy keyed by action type and account segment.",
+        "Verified accounts auto-execute the allowed actions; unknown accounts hold for human review.",
+        "Every executed, suggested, skipped, or failed action lands in an audit log, and an offline golden-set eval scores whether autonomy should grow.",
+      ],
       emoji: "🛰️",
       tone: "dusk" as Tone,
       description:
         "An open-source AI post-sales command center that turns customer conversations into support cases, onboarding tasks, product signals, and account-health updates.",
       impact: "Safe-by-design: models only propose validated, structured plans; deterministic code executes via a transaction-safe action log.",
+      highlights: [
+        "A governance layer lets the AI earn autonomy action by action: sign-off is required to expand its permissions, and they are pulled back automatically when performance slips.",
+        "Benchmarked an LLM against rule-based triage. Rules caught every churn, outage, and SLA escalation, so they own high-stakes decisions while Linea proposes actions for human review.",
+      ],
       tools: ["Next.js", "TypeScript", "PostgreSQL", "Ollama", "n8n"],
       github: "https://github.com/jovinks18/linea",
       live: "",
     },
     {
+      name: "Donna",
+      slug: "donna",
+      why: "To find out which matching criteria actually work, with real people rather than guesses.",
+      how: [
+        "Structured screening for every applicant.",
+        "Manual compatibility reviews before each match.",
+      ],
+      emoji: "💌",
+      tone: "blush" as Tone,
+      description:
+        "A private matchmaking platform: structured applicant screening plus manual compatibility reviews to test which matching criteria actually work.",
+      impact: "Launched a pilot that onboarded 800+ people and arranged 50+ dates.",
+      tools: ["Applicant screening", "Matching ops"],
+      github: "",
+      live: "",
+    },
+    {
       name: "RavenStack CS Analysis",
+      slug: "ravenstack-cs-analysis",
+      why: "Most churn projects are data-science exercises in a customer-success costume. This one answers the question a VP of Customer Success asks on a Monday: how much of $11.8M ARR across 500 accounts is at risk in the next 90 days, why customers leave, and what the CS team should do about it.",
+      how: [
+        "Joined 5 raw tables (accounts, subscriptions, usage, tickets, churn events) into one account-level view.",
+        "Designed a weighted green / yellow / red health score before looking at outcomes, then stress-tested it against real churn.",
+        "When the score showed weak lift, diagnosed why instead of tuning weights, and split churn into what CS can fix versus only influence.",
+        "Shipped four deliverables: a one-page exec summary, a health framework, a QBR deck, and a CS operating-model recommendation.",
+      ],
       emoji: "📊",
       tone: "clay" as Tone,
       description:
@@ -237,6 +314,13 @@ export const projects = {
     },
     {
       name: "LocalOps Agent Swarm",
+      slug: "localops-agent-swarm",
+      why: "Instead of digging through folders or writing one-off scripts, describe the goal in plain English, and keep everything on your own machine with no cloud calls or token costs.",
+      how: [
+        "A planner agent (Qwen 2.5) breaks the goal into an ordered, type-safe JSON plan.",
+        "An executor agent (Llama 3.2) turns each step into terminal commands or Python, respecting OS path constraints.",
+        "A sandboxed Python subprocess runs the code, streams the output, and stops anything that runs past 10 seconds.",
+      ],
       emoji: "🤖",
       tone: "sage" as Tone,
       description:
@@ -248,6 +332,14 @@ export const projects = {
     },
     {
       name: "vocal-pantry",
+      slug: "vocal-pantry",
+      why: "Finding a table should feel like a conversation, not a form. The assistant is framed around the numbers that matter for booking: conversion and time-to-book.",
+      how: [
+        "Speak or type a request; Whisper transcribes voice input.",
+        "A first model call with tools enabled searches 30 SF restaurants and makes reservations through a FastAPI backend.",
+        "A second call with tools disabled writes the reply, so the answer only reflects real results; OpenAI TTS reads it aloud.",
+        "A live agent-trace panel shows every step.",
+      ],
       emoji: "🍽️",
       tone: "butter" as Tone,
       description:
@@ -259,6 +351,14 @@ export const projects = {
     },
     {
       name: "VisionAudit AI",
+      slug: "visionaudit-ai",
+      why: "Manual visual inspection suffers from fatigue and high overhead. VisionAudit aims for consistent, objective checks against a written audit spec, with output a business system can use.",
+      how: [
+        "Auditors set the criteria in plain language, for example \"check for 2mm surface scratches\".",
+        "GPT-4o Vision inspects the image and flags defects as Minor, Major, or Critical.",
+        "A confidence score decides when a human needs to look.",
+        "Results come out as structured JSON for ERP and supply-chain systems.",
+      ],
       emoji: "🔍",
       tone: "dusk" as Tone,
       description:
@@ -270,6 +370,14 @@ export const projects = {
     },
     {
       name: "UniMeet",
+      slug: "unimeet",
+      why: "On campus, plans die in the gap between \"I'm free\" and \"let's hang out\". UniMeet makes being free visible and turns it into a plan fast.",
+      how: [
+        "Toggle \"free to hang out\"; a last-seen heartbeat drives live presence.",
+        "Bidirectional friendships share plans instantly between connected people.",
+        "A plan form with date, time, and Google Places location; gpt-4o-mini writes the event description.",
+        "Supabase auth and row-level security, plus squads and campus events.",
+      ],
       emoji: "🎓",
       tone: "blush" as Tone,
       description:
@@ -281,6 +389,14 @@ export const projects = {
     },
     {
       name: "minify-context (mcx)",
+      slug: "minify-context",
+      why: "LLMs cost more, slow down, and lose focus as prompts grow, and logs, JSON, and code are full of whitespace, repeated arrays, and comments. mcx cuts the bloat but keeps the structure the model needs.",
+      how: [
+        "JSON: a custom walker keeps the first and last item of long arrays and notes how many were cut, so the schema shape survives.",
+        "Logs: trims lines and drops empty noise.",
+        "Code: strips comments and formatting to leave dense logic.",
+        "Plain Node.js ES modules with zero npm dependencies.",
+      ],
       emoji: "🗜️",
       tone: "sage" as Tone,
       description:
@@ -292,6 +408,13 @@ export const projects = {
     },
     {
       name: "local-schema-compiler",
+      slug: "local-schema-compiler",
+      why: "Turning messy text into clean data usually means sending it to a cloud LLM. This keeps it private and free by running everything on local hardware.",
+      how: [
+        "Paste chat logs, resumes, or emails into a Streamlit portal.",
+        "A FastAPI gateway passes the text to Instructor + Pydantic, backed by Llama 3.2 on Ollama.",
+        "The output is JSON validated against a schema, ready to use.",
+      ],
       emoji: "🧩",
       tone: "clay" as Tone,
       description:
@@ -303,6 +426,11 @@ export const projects = {
     },
     {
       name: "vocal-mind",
+      slug: "vocal-mind",
+      how: [
+        "Records audio in the browser with the Web Audio API.",
+        "GPT-4o-mini in JSON mode returns a category, summary, and urgency for each note.",
+      ],
       emoji: "🎙️",
       tone: "butter" as Tone,
       description:
@@ -314,6 +442,8 @@ export const projects = {
     },
     {
       name: "my-dash",
+      slug: "my-dash",
+      why: "Too many tabs for too few things. One focused place for key metrics and quick actions.",
       emoji: "🪟",
       tone: "dusk" as Tone,
       description:
@@ -323,7 +453,7 @@ export const projects = {
       github: "https://github.com/jovinks18/my-dash",
       live: "",
     },
-  ],
+  ] as Project[],
 };
 
 /* Cinematic Education panel. Logos load from Clearbit's logo service by
@@ -363,7 +493,7 @@ export const tools = {
       label: "Customer & Ops",
       emoji: "🧭",
       tone: "clay" as Tone,
-      items: ["Intercom", "HubSpot", "Notion", "Jira", "Linear"],
+      items: ["Intercom", "HubSpot", "Airtable", "Notion", "Jira", "Linear"],
     },
     {
       label: "AI & Automation",
@@ -371,6 +501,9 @@ export const tools = {
       tone: "butter" as Tone,
       items: [
         "Claude",
+        "Claude Code",
+        "Codex",
+        "MCP",
         "ChatGPT",
         "n8n",
         "Zapier",
@@ -389,7 +522,7 @@ export const tools = {
       label: "Engineering-lite",
       emoji: "🔧",
       tone: "sage" as Tone,
-      items: ["GitHub", "REST APIs", "JSON", "FastAPI", "Docker"],
+      items: ["TypeScript", "Next.js", "PostgreSQL", "GitHub", "REST APIs", "JSON", "FastAPI", "Docker"],
     },
   ],
 };
@@ -449,7 +582,7 @@ export const education = {
   items: [
     {
       school: "UC Berkeley Haas",
-      degree: "Master's, Global Economic Transformation & Technology",
+      degree: "Master in Management, Global Economic Transformation in Technology (joint with EDHEC) · June 2026",
       location: "Berkeley, USA",
       flag: "🇺🇸",
       tone: "butter" as Tone,
@@ -469,14 +602,137 @@ export const education = {
       tone: "blush" as Tone,
     },
     {
-      school: "B.E. Computer Science",
-      degree: "Bachelor's in Computer Science Engineering",
-      location: "India",
+      school: "Lovely Professional University",
+      degree: "B.Tech, Computer Science Engineering · Aug 2022",
+      location: "Punjab, India",
       flag: "🇮🇳",
       tone: "sage" as Tone,
     },
   ],
 };
+
+/**
+ * Education timeline for /education, oldest first. Each stop moves the map:
+ * `countries` (ISO 3166 alpha-3) light up, `cities` get pins, and the route
+ * runs through every city in order.
+ */
+export type StudyStop = {
+  years: string;
+  place: string;
+  summary: string;
+  schools: { school: string; program: string; city: string }[];
+  countries: string[];
+  cities: { name: string; location: [number, number] }[];
+};
+
+export const educationTimeline: StudyStop[] = [
+  {
+    years: "2018–2022",
+    place: "Punjab, India",
+    summary: "Studied Computer Science.",
+    schools: [
+      {
+        school: "Lovely Professional University",
+        program: "B.Tech, Computer Science Engineering",
+        city: "Punjab, India",
+      },
+    ],
+    countries: ["IND"],
+    cities: [{ name: "Punjab", location: [31.25, 75.7] }],
+  },
+  {
+    years: "2023",
+    place: "Paris and Seoul",
+    summary: "First year of the Master in Management, split between Paris and Seoul.",
+    schools: [
+      { school: "EDHEC Business School", program: "Master in Management", city: "Paris, France" },
+      { school: "SKKU GSB", program: "Global Business", city: "Seoul, South Korea" },
+    ],
+    countries: ["FRA", "KOR"],
+    cities: [
+      { name: "Paris", location: [48.86, 2.35] },
+      { name: "Seoul", location: [37.57, 126.98] },
+    ],
+  },
+  {
+    years: "2025–2026",
+    place: "Berkeley, California",
+    summary:
+      "Master in Management, Global Economic Transformation in Technology, run jointly with EDHEC. Graduated June 2026.",
+    schools: [
+      {
+        school: "UC Berkeley Haas",
+        program: "Master in Management, Global Economic Transformation in Technology",
+        city: "Berkeley, USA",
+      },
+    ],
+    countries: ["USA"],
+    cities: [{ name: "Berkeley", location: [37.87, -122.26] }],
+  },
+];
+
+/* Music tile on the homepage. Apple Music has no public "now playing" API,
+   so the tile reads from Last.fm, which Apple Music can feed:
+     1. Make a free Last.fm account, set `lastfmUser` below.
+     2. Connect Apple Music to Last.fm with a scrobbler (e.g. the
+        "Scrobbles for Last.fm" iPhone app, or NepTunes on Mac).
+     3. Get an API key at https://www.last.fm/api/account/create and put it
+        in .env.local as LASTFM_API_KEY=... (and in Vercel's env settings).
+   Until then the tile shows `fallback`. */
+export const music = {
+  lastfmUser: "",
+  fallback: "house sets & long runs along the Embarcadero",
+};
+
+export type LifeUpdateTag = "Life" | "Work" | "Move" | "Writing" | "Build" | "Travel";
+
+export type LifeUpdate = {
+  /** "YYYY-MM" or "YYYY-MM-DD". Newest entries are shown first automatically. */
+  date: string;
+  tag: LifeUpdateTag;
+  title: string;
+  body?: string;
+  emoji?: string;
+  link?: { label: string; href: string };
+};
+
+/**
+ * Life updates — a running changelog. To post a new one, add an object to
+ * this list (order doesn't matter; it's sorted by date).
+ */
+export const lifeUpdates: LifeUpdate[] = [
+  {
+    date: "2026-06",
+    tag: "Life",
+    emoji: "🎓",
+    title: "Graduated from Berkeley Haas",
+    body: "Master in Management, Global Economic Transformation in Technology, run jointly with EDHEC.",
+  },
+  {
+    date: "2026-05",
+    tag: "Work",
+    emoji: "⚖️",
+    title: "Joined Legali AI as Chief of Staff",
+    body: "Product and operations at an early-stage legal AI startup in San Francisco.",
+    link: { label: "Read the role", href: "/work/legali-ai" },
+  },
+  {
+    date: "2025-02",
+    tag: "Move",
+    emoji: "🇨🇿",
+    title: "Moved to Prague",
+    body: "Data analyst work with AB InBev Europe.",
+    link: { label: "Read the role", href: "/work/ab-inbev" },
+  },
+  {
+    date: "2024-07",
+    tag: "Move",
+    emoji: "🇫🇷",
+    title: "Moved to Paris",
+    body: "Customer success at Maki People.",
+    link: { label: "Read the role", href: "/work/maki-people" },
+  },
+];
 
 export const contact = {
   title: "Say hi",
@@ -491,7 +747,70 @@ export const contact = {
       emoji: "💼",
     },
     { label: "GitHub", href: "https://github.com/jovinks18", emoji: "🐙" },
-    { label: "Instagram", href: "https://www.instagram.com/jooficiel18/", emoji: "📷" },
+    { label: "Substack", href: "https://jovinks.substack.com", emoji: "✍️" },
     { label: "Resume", href: "/resume.pdf", emoji: "📄" },
   ],
+};
+
+/* Bento homepage — cities I've lived in. They appear as pins on the
+   "Across the world" map tile; clicking a city on the
+   map opens its photos. `location` is [latitude, longitude].
+
+   PHOTOS: drop images in /public/places/<city-folder>/ and list them below,
+   e.g. { src: "/places/paris/1.jpg", alt: "Me by the Seine" }. Cities with no
+   photos yet show empty frames. */
+export type Place = {
+  name: string;
+  country: string;
+  note: string;
+  location: [number, number];
+  photos: { src: string; alt: string }[];
+};
+
+export const places = {
+  home: { city: "San Francisco", timeZone: "America/Los_Angeles" },
+  markers: [
+    {
+      name: "San Francisco Bay Area",
+      country: "USA",
+      note: "UC Berkeley Haas · Legali AI",
+      location: [37.77, -122.42],
+      photos: [],
+    },
+    {
+      name: "Paris",
+      country: "France",
+      note: "EDHEC · Maki People",
+      location: [48.86, 2.35],
+      photos: [],
+    },
+    {
+      name: "Prague",
+      country: "Czechia",
+      note: "AB InBev Europe",
+      location: [50.08, 14.44],
+      photos: [],
+    },
+    {
+      name: "Seoul",
+      country: "South Korea",
+      note: "SKKU GSB",
+      location: [37.57, 126.98],
+      photos: [],
+    },
+    {
+      name: "Bengaluru",
+      country: "India",
+      note: "Zolostays",
+      location: [12.97, 77.59],
+      photos: [],
+    },
+    {
+      name: "Punjab",
+      country: "India",
+      note: "Lovely Professional University",
+      location: [31.25, 75.7],
+      photos: [],
+    },
+  ] as Place[],
 };
