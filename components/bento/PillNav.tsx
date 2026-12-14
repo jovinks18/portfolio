@@ -12,6 +12,7 @@ const links = [
   { href: "/work", label: "Work" },
   { href: "/projects", label: "Projects" },
   { href: "/workflows", label: "Workflows" },
+  { href: "/blog", label: "Blog" },
 ];
 
 /** Floating pill navigation, fixed to the top of the bento pages. */
@@ -20,7 +21,7 @@ export default function PillNav() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3">
-      <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <div className="pointer-events-auto flex items-center gap-1.5 max-[370px]:gap-1 sm:gap-2">
         <nav
           aria-label="Primary"
           className="flex items-center gap-0.5 rounded-full border border-bn-line bg-bn-tile p-1 text-[13px] shadow-lg sm:text-sm"
@@ -33,7 +34,7 @@ export default function PillNav() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-2 py-1.5 font-medium max-[370px]:px-1.5 transition-colors sm:px-4 ${
+                className={`rounded-full px-2 py-1.5 font-medium max-[370px]:px-1 max-[370px]:text-[12px] transition-colors sm:px-4 ${
                   active
                     ? "bg-bn-raised text-bn-fg shadow-[inset_0_0_0_1px_var(--bn-line)]"
                     : "text-bn-muted hover:text-bn-fg"

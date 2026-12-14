@@ -6,6 +6,8 @@ const internalRoutes = [
   "/work",
   "/workflows",
   "/education",
+  "/blog",
+  "/blog/cutting-aircraft-turnaround-fde-case-study",
   "/projects",
   "/home",
   "/minimal",
@@ -305,13 +307,10 @@ test("work timeline lists the most recent role first", async ({ page }) => {
   expect(new Set(widths).size).toBe(1);
 });
 
-test("music tile falls back to static text when Last.fm is not set up", async ({ page }) => {
+test("music tile shows the first playlist song with a play button", async ({ page }) => {
   await page.goto("/", { waitUntil: "load" });
-
-  const status = await page.request.get("/api/now-playing");
-  const body = await status.json();
-  if (body.configured) test.skip(true, "Last.fm is configured on this machine");
-
+  await expect(page.getByText("Tere Bin", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Play", exact: true })).toBeVisible();
   await expect(page.getByText("On repeat", { exact: true })).toBeVisible();
 });
 
@@ -415,4 +414,31 @@ test("education tile opens the study map timeline, oldest stop first", async ({ 
   await expect
     .poll(() => page.locator("svg.fixed g").evaluateAll((gs) => gs.map((g) => (g as SVGGElement).style.opacity)))
     .toEqual(["1", "1", "1", "1"]);
+});
+
+test("blog lists the first post and renders its table and code block", async ({ page }) => {
+  await page.goto("/blog");
+  await expect(page.getByRole("heading", { level: 1, name: /blog/i })).toBeVisible();
+  const card = page.getByRole("link", { name: /Cutting Aircraft Turnaround/i });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("Dec 14, 2026");
+  await expect(card).toContainText("case-study");
+
+  await card.click();
+  await expect(page).toHaveURL(/\/blog\/cutting-aircraft-turnaround-fde-case-study$/, { timeout: 20_000 });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Cutting Aircraft Turnaround");
+  await expect(page.getByText(/min read/)).toBeVisible();
+  await expect(page.locator("article table")).toBeVisible();
+  await expect(page.locator("article pre")).toContainText("Deplaning");
+  await expect(page.getByRole("link", { name: /All posts/ }).first()).toHaveAttribute("href", "/blog");
+
+  // Nothing on the page is wider than the screen; tables and code scroll inside their box.
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("nav links to the blog", async ({ page }) => {
+  await page.goto("/");
+  const link = page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Blog" });
+  await expect(link).toHaveAttribute("href", "/blog");
 });

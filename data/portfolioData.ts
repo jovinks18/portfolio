@@ -671,17 +671,24 @@ export const educationTimeline: StudyStop[] = [
   },
 ];
 
-/* Music tile on the homepage. Apple Music has no public "now playing" API,
-   so the tile reads from Last.fm, which Apple Music can feed:
-     1. Make a free Last.fm account, set `lastfmUser` below.
-     2. Connect Apple Music to Last.fm with a scrobbler (e.g. the
-        "Scrobbles for Last.fm" iPhone app, or NepTunes on Mac).
-     3. Get an API key at https://www.last.fm/api/account/create and put it
-        in .env.local as LASTFM_API_KEY=... (and in Vercel's env settings).
-   Until then the tile shows `fallback`. */
-export const music = {
-  lastfmUser: "",
-  fallback: "house sets & long runs along the Embarcadero",
+export type Song = {
+  /** YouTube video id: the part after "v=" in a youtube.com or music.youtube.com link. */
+  id: string;
+  title: string;
+  artist: string;
+  /** Optional cover image; defaults to the video's YouTube thumbnail. */
+  cover?: string;
+};
+
+/* Music tile on the homepage: a small player for a hand-picked playlist.
+   It plays through YouTube's embedded player (free, no API key), so the
+   music keeps going while visitors move between pages.
+   To add a song, copy its link from YouTube Music, take the id after "v="
+   and add a line below. Videos whose owners turned off embedding are skipped. */
+export const music: { playlist: Song[] } = {
+  playlist: [
+    { id: "3fJJqky1n4U", title: "Tere Bin", artist: "Ahadadream & Nusrat Fateh Ali Khan" },
+  ],
 };
 
 export type LifeUpdateTag = "Life" | "Work" | "Move" | "Writing" | "Build" | "Travel";

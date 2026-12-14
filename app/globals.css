@@ -1474,3 +1474,47 @@ html[data-skin="lumia"] .bn-live-back {
     animation-play-state: paused;
   }
 }
+
+/* Music player seek bar */
+.bn-seek {
+  accent-color: var(--bn-music, #ff0033);
+}
+
+/* Music controls: a thin ring around play/pause, bare icons for skip.
+   Own classes (no "rounded") so the Lumia square-corner rule leaves the ring round. */
+.bn-play {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--bn-fg);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.bn-play:hover {
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+.bn-play:active {
+  transform: scale(0.92);
+}
+.bn-play:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.bn-icon-btn {
+  color: var(--bn-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bn-play {
+    transition: none;
+  }
+  .bn-play:active {
+    transform: none;
+  }
+}
+
+/* Blog posts: code inside a code block drops the inline-code chip. */
+.bn-post pre code {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}

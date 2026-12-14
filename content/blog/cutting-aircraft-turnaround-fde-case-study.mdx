@@ -1,0 +1,106 @@
+---
+title: "Cutting Aircraft Turnaround from 58 to 45 Minutes: An FDE Case Study"
+publishedAt: "2026-12-14"
+summary: "How I would break down a classic Forward Deployed Engineer problem: an airline at JFK needs 13 minutes back on every turn, with no new headcount."
+author: "Jovin"
+tags: ["case-study", "forward-deployed-engineering", "operations"]
+---
+
+> This is a practice problem, not a client engagement. It comes from a Forward Deployed Engineer mock interview ([source](VIDEO_LINK)). I am writing up how I would frame it, plus two places where I would push the standard answer further.
+
+## The problem
+
+A major airline at JFK is turning aircraft around in **58 minutes**, measured from arrival at the gate to ready for departure. Leadership wants **45**. That is 13 minutes back on every turn.
+
+The constraint that makes it interesting: **no new headcount and no extra labor cost.** Whatever we fix has to come from sequencing, coordination, and removing idle time, not from adding people.
+
+## Scope before solving
+
+Before decomposing anything, I would want answers to a few questions, because each one changes the solution:
+
+- **Which flights?** A widebody international turn and a narrowbody domestic turn are different problems. Is this one terminal, one fleet, or everything?
+- **Average or median?** If most turns are fine and a long tail drags the average up, the fix targets the tail, not the typical turn.
+- **What does "ready" mean?** Doors closed, or pushback cleared? Who records it, and in which system?
+- **Who owns the work?** If cleaning or catering is contracted out, what we can change is very different from in-house crews.
+- **Why now?** On-time performance, missed connections, and gate capacity each point to a different success metric.
+
+## Turnaround is a critical path, not a sum
+
+A turnaround includes deplaning, baggage offload and load, fueling, catering, cleaning, boarding, and pushback. The trap is treating that list as a queue. Several tasks run in parallel:
+
+```
+Arrival → Deplaning → [ Cleaning | Catering | Fueling | Bags ] → Boarding → Pushback
+                       └─────────── in parallel ───────────┘
+```
+
+Only tasks on the **critical path** move the 58. Speeding up a task that runs in parallel with a slower one changes nothing.
+
+Cleaning is usually on the critical path, because boarding cannot start until the cabin is released. That is why it is the right place to look, and I would confirm it with per-flight stage timestamps rather than assume it.
+
+## Sizing the bottleneck
+
+In the scenario, cleaning is the biggest contributor to delay. I would split it into two parts, because each needs a different fix:
+
+| Component | Current | Target | Nature of the problem |
+|---|---|---|---|
+| Dispatch delay (aircraft at gate to crew starts) | unknown | near zero | Coordination and information |
+| Cleaning execution | 25 min | 15 min | Process and productivity |
+
+The math matters here. If cleaning sits on the critical path, cutting execution from 25 to 15 minutes gives us **10 of the 13 minutes**. The remaining 3 have to come from dispatch delay or another critical-path stage. I would not commit to 45 until the dispatch delay is measured.
+
+## Root cause
+
+**Dispatch delay.** One supervisor dispatches crews by radio, with no live view of where crews are or which tasks are in progress. The result:
+
+- Crews sit idle at a finished gate while the next aircraft waits
+- Assignments go first come, first served instead of by departure urgency
+- Nothing is recorded, so nobody can see the problem, let alone manage it
+
+**Execution time.** Worth probing even though the scenario focuses on dispatch. Is crew size fixed regardless of aircraft type? Are crews waiting on deplaning or on supplies? Does every turn need the same depth of clean, or could short domestic turns get a lighter scope?
+
+## The solution: a real-time dispatch layer
+
+**Inputs**
+- Flight operations data: actual arrival, scheduled departure, gate, aircraft type
+- Workforce data: roster, current assignment, location
+
+**Crew app (mobile)**
+- Receive an assignment, tap start and complete, flag issues
+
+**Supervisor dashboard**
+- Live board of aircraft at gates, cleaning status, crew availability
+- Turns at risk, ranked by time remaining to departure
+
+**Assignment logic, v1**
+- Rules-based: send the nearest available crew to the aircraft with the least slack
+- No optimization model on day one. Earn that once there is clean data.
+
+## Rollout
+
+1. **Instrument first.** Run the app for two weeks purely to capture timestamps, with no change to how dispatch works. This creates a baseline everyone trusts.
+2. **Pilot live dispatch** on one concourse.
+3. **Compare against the baseline**, then expand.
+
+**Metrics**
+- Primary: turnaround time, median and P90
+- Drivers: dispatch delay, cleaning execution time
+- Guardrails: cleaning quality audits, crew overtime (labor cost has to stay flat), on-time departures
+
+## The data discrepancy, and where I would push back
+
+In the mock scenario, timestamps on the dashboard do not match the crews' manual logs. The suggested diagnosis is a precision mismatch: millisecond database timestamps against human-entered times. The fix is to accept a 10 to 15 second margin of error.
+
+The tolerance is reasonable. Turnarounds are measured in minutes, so seconds do not matter. But I think the diagnosis is too generous. Precision alone does not produce a gap anyone would notice. The more likely causes:
+
+- **Late or batched logging.** Crews tap "complete" while walking to the next gate, or at the end of a shift. This is the one I would check first.
+- **Clock skew** between devices and the server. Fix by stamping events server-side on receipt.
+- **Time zone handling** between the flight ops system and the workforce system.
+- **Mismatched event definitions.** "Aircraft at gate" may mean block-in to operations and "when I was told" to the crew.
+
+My approach would be to diagnose first, then set the tolerance. If crew logs lag consistently, that is a behavior or UX problem: capture events automatically with a gate geofence, or prompt at the right moment. If the gap is random and small, a 15-second tolerance is fine. Either way, reconcile against the source of truth, the operational block-in time, not against the crew's own log.
+
+## Summary
+
+The 13-minute gap most likely lives in cleaning, because it gates boarding. Faster execution gets roughly 10 minutes, and dispatch delay probably covers the rest, but two weeks of instrumented data should confirm that before anyone commits to 45. The build is a real-time dispatch layer that joins flight ops and workforce data, piloted on one concourse, and judged on median and P90 turnaround with quality and overtime as guardrails.
+
+What I like about this problem is that the technology is the easy part. The real work is finding what actually sets the clock, and refusing to accept a diagnosis just because it is convenient.
