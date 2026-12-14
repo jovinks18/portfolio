@@ -442,3 +442,14 @@ test("nav links to the blog", async ({ page }) => {
   const link = page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Blog" });
   await expect(link).toHaveAttribute("href", "/blog");
 });
+
+test("home shows the latest case study instead of the resume tile", async ({ page }) => {
+  await page.goto("/");
+  const main = page.locator("main");
+  await expect(main.getByRole("link", { name: /Case studies/i })).toHaveAttribute("href", "/blog");
+  await expect(main.getByRole("link", { name: /Cutting Aircraft Turnaround/i })).toHaveAttribute(
+    "href",
+    "/blog/cutting-aircraft-turnaround-fde-case-study",
+  );
+  await expect(main.getByRole("link", { name: /Résumé/ })).toHaveCount(0);
+});

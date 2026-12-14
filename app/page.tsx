@@ -2,8 +2,8 @@ import {
   FaGithub,
   FaLinkedinIn,
   FaEnvelope,
-  FaRegFileLines,
 } from "react-icons/fa6";
+import Link from "next/link";
 import { SiSubstack } from "react-icons/si";
 import BentoShell from "@/components/bento/BentoShell";
 import CityMap from "@/components/bento/CityMap";
@@ -15,6 +15,7 @@ import MusicTile from "@/components/bento/MusicTile";
 import { ProjectIcon } from "@/components/bento/ProjectCard";
 import TriageGame from "@/components/bento/TriageGame";
 import Tile, { Arrow, TileBadge } from "@/components/bento/Tile";
+import { formatPostDate, getAllPosts } from "@/lib/blog";
 import { textOn } from "@/lib/lumia";
 import { buildWorldMap } from "@/lib/worldMap";
 import {
@@ -47,7 +48,12 @@ const socialBrand: Record<string, string> = {
  * Home: a bento grid of tiles. On large screens tiles are placed on a
  * 4-column grid of fixed-height rows; below that they stack.
  */
-export default function Home() {
+export default async function Home() {
+  // Newest case studies for the home tile (falls back to any post).
+  const posts = await getAllPosts();
+  const caseStudies = posts.filter((p) => p.tags.includes("case-study"));
+  const latestPosts = (caseStudies.length ? caseStudies : posts).slice(0, 2);
+
   const role = experience.items[0];
   const project = projects.items[0];
   const socials = contact.links.filter((l) => l.label in socialIcon);
@@ -130,21 +136,34 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Résumé */}
-        <Tile
-          href={profile.links.resume}
-          label="Résumé (PDF)"
-          className="group flex items-center gap-4 p-5 lg:col-start-4 lg:row-start-3"
-        >
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-bn-line bg-bn-raised text-xl text-bn-fg">
-            <FaRegFileLines aria-hidden />
-          </span>
-          <span>
-            <span className="flex items-center gap-1.5 text-[15px] font-medium text-bn-fg">
-              Résumé <Arrow className="text-bn-muted" />
-            </span>
-            <span className="text-xs text-bn-muted">PDF · one page</span>
-          </span>
+        {/* Case studies */}
+        <Tile className="flex flex-col p-5 lg:col-start-4 lg:row-start-3">
+          <Link
+            href="/blog"
+            className="group flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-bn-faint"
+          >
+            Case studies
+            <Arrow className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+          {latestPosts.length === 0 ? (
+            <p className="mt-auto pt-3 text-[13px] text-bn-muted">First one coming soon.</p>
+          ) : (
+            <ul className="mt-auto grid gap-3 pt-3">
+              {latestPosts.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/blog/${post.slug}`} className="group block">
+                    <span className="line-clamp-2 text-[14px] font-medium leading-snug text-bn-fg group-hover:underline group-hover:decoration-[color:var(--bn-faint)] group-hover:underline-offset-[3px]">
+                      {post.title}
+                    </span>
+                    <span className="mt-1 block text-[11px] text-bn-muted">
+                      <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time> ·{" "}
+                      {post.readingMinutes} min read
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </Tile>
 
         {/* Education */}
