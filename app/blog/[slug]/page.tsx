@@ -39,7 +39,7 @@ export default async function BlogPost({ params }: PostPageProps) {
   if (!post) notFound();
 
   return (
-    <BentoShell className="max-w-[760px]">
+    <BentoShell className="max-w-[760px]" background="margins">
       <Link
         href="/blog"
         className="inline-flex items-center gap-1 text-xs text-bn-muted transition-colors hover:text-bn-fg"

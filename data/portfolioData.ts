@@ -38,6 +38,7 @@ export const profile = {
     resume: "/resume.pdf", // drop your resume in /public
     linkedin: "https://www.linkedin.com/in/jovinks",
     github: "https://github.com/jovinks18",
+    substack: "https://jovinks.substack.com",
     email: "mailto:jovin.sivakumar@berkeley.edu",
   },
   currentlyExploring: [
@@ -759,65 +760,7 @@ export const contact = {
   ],
 };
 
-/* Bento homepage — cities I've lived in. They appear as pins on the
-   "Across the world" map tile; clicking a city on the
-   map opens its photos. `location` is [latitude, longitude].
-
-   PHOTOS: drop images in /public/places/<city-folder>/ and list them below,
-   e.g. { src: "/places/paris/1.jpg", alt: "Me by the Seine" }. Cities with no
-   photos yet show empty frames. */
-export type Place = {
-  name: string;
-  country: string;
-  note: string;
-  location: [number, number];
-  photos: { src: string; alt: string }[];
-};
-
+/* Where you live now: the city and clock shown in the nav and intro tile. */
 export const places = {
   home: { city: "San Francisco", timeZone: "America/Los_Angeles" },
-  markers: [
-    {
-      name: "San Francisco Bay Area",
-      country: "USA",
-      note: "UC Berkeley Haas · Legali AI",
-      location: [37.77, -122.42],
-      photos: [],
-    },
-    {
-      name: "Paris",
-      country: "France",
-      note: "EDHEC · Maki People",
-      location: [48.86, 2.35],
-      photos: [],
-    },
-    {
-      name: "Prague",
-      country: "Czechia",
-      note: "AB InBev Europe",
-      location: [50.08, 14.44],
-      photos: [],
-    },
-    {
-      name: "Seoul",
-      country: "South Korea",
-      note: "SKKU GSB",
-      location: [37.57, 126.98],
-      photos: [],
-    },
-    {
-      name: "Bengaluru",
-      country: "India",
-      note: "Zolostays",
-      location: [12.97, 77.59],
-      photos: [],
-    },
-    {
-      name: "Punjab",
-      country: "India",
-      note: "Lovely Professional University",
-      location: [31.25, 75.7],
-      photos: [],
-    },
-  ] as Place[],
 };

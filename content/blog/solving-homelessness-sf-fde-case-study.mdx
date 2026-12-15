@@ -1,0 +1,118 @@
+---
+title: "Three Recommendations for the Mayor: An FDE Case Study on Homelessness in San Francisco"
+publishedAt: "2026-12-14"
+summary: "How I would frame a famously ambiguous Forward Deployed Engineer prompt: two weeks, one mayor, three recommendations to reduce homelessness in San Francisco."
+author: "Jovin"
+tags: ["case-study", "forward-deployed-engineering", "public-sector"]
+order: 1
+---
+
+> This is a practice problem, not a client engagement. It comes from a Forward Deployed Engineer mock interview. I am writing up how I would frame it, plus the places where I would take the standard answer further.
+
+## The prompt
+
+You have been hired by the Mayor of San Francisco. You have **two weeks**. Come back with **three recommendations** to solve homelessness.
+
+The prompt is designed to be too big. Nobody solves homelessness in two weeks, and the interviewer knows that. What they are testing is whether you can turn an unbounded problem into something you can scope, measure, and act on, without pretending the hard parts are easy.
+
+## Step 1: Reframe "solve" into something measurable
+
+"Solve homelessness" is not a goal. The first move is to turn it into a system you can reason about.
+
+The candidate in the mock interview split it into three pillars: fewer people entering homelessness, fewer people returning, and fewer people on the street. That is a good start, and I would tighten it one step further. The third pillar is not independent of the first two. It is the result of them.
+
+Homelessness behaves like a **stock and flow**:
+
+```
+            Inflow                                     Outflow
+(first-time + returning) → [ People experiencing ] → (exits to stable housing)
+                              homelessness
+```
+
+The number of people on the street on any given night is the stock. It only goes down if outflow beats inflow for a sustained period. That framing does two things:
+
+- It tells you **where the levers are**: shrink inflow, speed up outflow, and stop exits from turning back into inflow.
+- It explains why big spending can coexist with a flat street count. If you house many people but inflow keeps pace, the stock barely moves.
+
+## Step 2: Ask the questions that shape the answer
+
+Before recommending anything, I would want to know:
+
+- **What does the Mayor mean by success?** Fewer people on the street, fewer people in the system overall, or fewer visible encampments? These are related but not the same, and they lead to different recommendations. Being honest about the difference with the client is part of the job.
+- **What is the budget envelope, and what is already funded?** Three new programs and three reallocations of existing money are very different asks.
+- **What authority does the Mayor have?** Some levers sit with the city, others with the county, state, courts, or federal programs.
+- **What happens after two weeks?** Is this a recommendations memo, or the start of an implementation the city will run?
+
+## Step 3: Start from the data that already exists
+
+This is where an FDE answer should differ from a consultant answer. Before proposing interviews and new research, I would look at what the city already collects.
+
+San Francisco runs its homelessness services through a shared database called the ONE System, the city's Homeless Management Information System. Every person who receives services is tracked there. The city already publishes performance measures from it, including one that tracks how many people come back to the system within a year of exiting to stable housing. Prevention work is tracked in a separate database.
+
+Two things I would flag early:
+
+- **The one-night street count and the full-year service database measure different things.** A point-in-time count tells you how many people are unhoused on one night. The service database tells you how many people touched the system over a year. Mixing them up produces bad conclusions.
+- **The most valuable signal lives outside the homelessness system.** Jail releases, hospital discharges, foster care exits, and eviction filings sit in other departments' systems. The highest-leverage technical work is joining those sources, with proper privacy controls, to see who enters homelessness and from where.
+
+The interviews and "boots on the ground" research the candidate proposed still matter. I would use them to explain *why* the patterns in the data exist, not to find the patterns in the first place.
+
+## Step 4: The three recommendations
+
+The candidate's three recommendations map well onto the stock and flow model. Here is how I would sharpen each one.
+
+### 1. Close the predictable entry points (shrink inflow)
+
+Some paths into homelessness are predictable: leaving jail, aging out of foster care, being discharged from a hospital, or losing an eviction case. Each of these is a moment when a public system already knows the person and knows the date.
+
+**Recommendation:** no one leaves a public institution without a confirmed next step, such as housing, a bed, or a funded placement, arranged *before* the exit date.
+
+**What I would build:** a shared exit-planning queue that flags upcoming releases and discharges for people with no confirmed housing, so case workers act weeks ahead instead of on the day.
+
+### 2. Expand treatment capacity that people actually use (increase durable outflow)
+
+Mental health and addiction treatment only helps if there is a bed when someone is ready, and if the program leads to stability afterwards.
+
+**Recommendation:** fund treatment capacity based on measured demand and wait times, and judge programs by how many participants are stable months later, not by how many enrolled.
+
+**On the hardest pushback, people who refuse treatment:** the candidate's answer was to understand *why* before escalating, since refusal often reflects a bad past experience or an offer that is not credible. I agree, and I would add that refusal is a data point. If refusal rates differ sharply by program, that points to a program design problem, not only an individual one.
+
+### 3. Build employment pathways that last (stop exits turning into returns)
+
+Housing without income is fragile. One-off temporary gigs do not change that.
+
+**Recommendation:** paid transitional work tied to real skills and a path to permanent employment, measured by job retention rather than placements.
+
+## Step 5: Housing first or treatment first?
+
+This is one of the most debated questions in homelessness policy, and the interviewer will probably ask about it.
+
+- **The case for housing first:** stability is the foundation. People are more likely to engage with treatment and work once they have a secure place to live, and conditions on treatment can keep the most vulnerable people outside entirely.
+- **The case for treatment first, or treatment alongside housing:** for people with severe addiction or mental illness, housing without clinical support may not hold, and placements can fail in ways that harm both the resident and the building.
+
+The candidate said there is no single path and the system should match the person to what they need. I think that is the right interview answer, with one addition: **say how you would decide.** Track outcomes by pathway and by population, and let the data show which sequence works for whom, instead of settling the question by ideology in either direction.
+
+## Step 6: Measure what matters
+
+The strongest point in the mock interview was moving metrics from **activity** to **outcomes**.
+
+| Instead of | Measure |
+|---|---|
+| People enrolled in treatment | People stable 6 and 12 months after the program |
+| People placed in housing | People still housed after a year (and returns to homelessness) |
+| Job placements | Job retention at 6 months |
+| Street count alone | Inflow, outflow, and returns, tracked together |
+
+I would add one guardrail: outcome metrics can push programs to take only the easiest cases. Every outcome measure should sit next to a measure of *who* the program serves, so no one is rewarded for avoiding the people who need help most.
+
+## Step 7: What I would actually deliver in two weeks
+
+Two weeks is not enough to solve anything, but it is enough to set the Mayor up to act well:
+
+1. **Days 1 to 3:** align with the Mayor's office on the success definition and constraints. Get access to the service database and the published performance data.
+2. **Days 4 to 8:** map inflow, outflow, and returns from existing data. Start data-sharing conversations with corrections, health, and child welfare for the entry-point analysis.
+3. **Days 6 to 10:** interviews with providers and people with lived experience to explain the patterns.
+4. **Days 11 to 14:** three recommendations, each with a target metric, a rough cost, an owner, and a 90-day pilot design.
+
+## Summary
+
+The prompt asks for three recommendations, but the real test is framing. Treat homelessness as a stock and flow, start from the data the city already collects, and recommend interventions that each target one part of the flow: close predictable entry points, expand treatment that leads to stability, and build employment that keeps people housed. Then measure outcomes rather than activity, and be honest with the client about what two weeks can and cannot do.

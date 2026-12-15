@@ -23,6 +23,8 @@ const frontmatterSchema = z
     summary: z.string().trim().min(1),
     author: z.string().trim().min(1),
     tags: z.array(z.string().trim().min(1)).min(1),
+    /** Optional. Breaks ties between posts from the same day: the higher number counts as newer. */
+    order: z.number().int().default(0),
   })
   .strict();
 
@@ -84,9 +86,10 @@ export const getAllPosts = cache(async (): Promise<PostMeta[]> => {
       summary: p.summary,
       author: p.author,
       tags: p.tags,
+      order: p.order,
       readingMinutes: p.readingMinutes,
     }))
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title));
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.order - a.order || a.title.localeCompare(b.title));
 });
 
 /** "Dec 14, 2026". Read as UTC so the date never shifts a day. */

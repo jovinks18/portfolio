@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function EducationPage() {
   const map = buildStudyMap(educationTimeline);
   return (
-    <BentoShell>
+    <BentoShell background="none">
       <div className="relative z-10">
         <SectionIntro
           as="h1"

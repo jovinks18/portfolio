@@ -1,23 +1,44 @@
 import type { ReactNode } from "react";
+import FluidDots from "./FluidDots";
 import PillNav from "./PillNav";
+import SiteFooter from "./SiteFooter";
 
-/** Page frame for the bento pages: pill nav + centered main column. */
+/* How the dots behave behind each kind of page. Only home is nothing but tiles;
+   elsewhere text sits straight on the background, so the column stays quieter. */
+const dots = {
+  full: { column: 0, strength: 1 },
+  soft: { column: 500, strength: 0.4 },
+  margins: { column: 370, strength: 0 },
+};
+
+/** Page frame for the bento pages: pill nav, centered main column and footer. */
 export default function BentoShell({
   children,
   className = "",
+  tightFooter = false,
+  background = "soft",
 }: {
   children: ReactNode;
   className?: string;
+  /** Puts the footer one tile gap below the content, as if it were the last tile. */
+  tightFooter?: boolean;
+  /** "margins" keeps the text column clear; "none" is for pages with their own backdrop. */
+  background?: keyof typeof dots | "none";
 }) {
   return (
-    <div className="bento-root min-h-screen bg-bn-bg font-body text-bn-fg antialiased">
+    <div className="bento-root isolate flex min-h-screen flex-col bg-bn-bg font-body text-bn-fg antialiased">
+      {background !== "none" && <FluidDots {...dots[background]} />}
       <PillNav />
       <main
         id="main-content"
-        className={`mx-auto w-full max-w-[1040px] px-4 pb-24 pt-24 sm:px-6 ${className}`}
+        className={`mx-auto w-full max-w-[1040px] flex-1 px-4 pt-24 sm:px-6 ${tightFooter ? "pb-3" : "pb-16"} ${className}`}
       >
         {children}
       </main>
+      {/* Same width and side padding as <main>, so the footer lines up with the tiles. */}
+      <div className={`relative z-10 mx-auto w-full max-w-[1040px] px-4 pb-6 sm:px-6 ${className}`}>
+        <SiteFooter />
+      </div>
     </div>
   );
 }

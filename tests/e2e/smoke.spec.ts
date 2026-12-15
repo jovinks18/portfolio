@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const internalRoutes = [
   "/",
@@ -8,6 +8,7 @@ const internalRoutes = [
   "/education",
   "/blog",
   "/blog/cutting-aircraft-turnaround-fde-case-study",
+  "/blog/solving-homelessness-sf-fde-case-study",
   "/projects",
   "/home",
   "/minimal",
@@ -265,24 +266,6 @@ test("project cards open detail pages that answer what, why, and how", async ({ 
   }
 });
 
-test("world map opens a photo dialog for each city", async ({ page }) => {
-  await page.goto("/", { waitUntil: "load" });
-
-  const cities = page.locator('button[aria-haspopup="dialog"]');
-  await expect(cities).toHaveCount(6);
-
-  await page.getByRole("button", { name: "Paris", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "Paris" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("EDHEC");
-
-  await dialog.getByRole("button", { name: /Prague →/ }).click();
-  await expect(page.getByRole("dialog", { name: "Prague" })).toBeVisible();
-
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-});
-
 test("work timeline lists the most recent role first", async ({ page }) => {
   await page.goto("/work", { waitUntil: "load" });
 
@@ -423,6 +406,7 @@ test("blog lists the first post and renders its table and code block", async ({ 
   await expect(card).toBeVisible();
   await expect(card).toContainText("Dec 14, 2026");
   await expect(card).toContainText("case-study");
+  await expect(page.locator("main ol > li").first()).toContainText("Three Recommendations for the Mayor");
 
   await card.click();
   await expect(page).toHaveURL(/\/blog\/cutting-aircraft-turnaround-fde-case-study$/, { timeout: 20_000 });
@@ -447,9 +431,63 @@ test("home shows the latest case study instead of the resume tile", async ({ pag
   await page.goto("/");
   const main = page.locator("main");
   await expect(main.getByRole("link", { name: /Case studies/i })).toHaveAttribute("href", "/blog");
-  await expect(main.getByRole("link", { name: /Cutting Aircraft Turnaround/i })).toHaveAttribute(
+  // Only the newest one is on the tile.
+  await expect(main.getByRole("link", { name: /Cutting Aircraft Turnaround/i })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /Three Recommendations for the Mayor/i })).toHaveAttribute(
     "href",
-    "/blog/cutting-aircraft-turnaround-fde-case-study",
+    "/blog/solving-homelessness-sf-fde-case-study",
   );
+  await expect(main.getByText("Across the world")).toHaveCount(0);
   await expect(main.getByRole("link", { name: /Résumé/ })).toHaveCount(0);
+});
+
+test("every bento page ends with the sketch footer, and it fits the screen", async ({ page }) => {
+  for (const route of ["/", "/work", "/blog"]) {
+    await page.goto(route);
+    const footer = page.locator("footer.bn-footer");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer.getByRole("img", { name: /Punjab.*Paris.*Seoul.*San Francisco/ })).toBeVisible();
+    await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin\.com/);
+    await expect(footer.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+});
+
+test("footer sketch does not move when motion is reduced", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/blog");
+  const sketch = page.locator(".bn-sketch");
+  await sketch.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  expect(await sketch.getAttribute("data-draw")).toBeNull();
+  expect(await sketch.evaluate((el) => el.scrollLeft)).toBe(0);
+});
+
+const dotsPicture = (page: Page) =>
+  page.locator("canvas.bn-fluid").evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+
+test("fluid dots sit behind pages, except education which has its map", async ({ page }) => {
+  for (const route of ["/", "/work", "/projects", "/workflows", "/blog"]) {
+    await page.goto(route);
+    await expect(page.locator("canvas.bn-fluid")).toHaveCount(1);
+  }
+  await page.goto("/education");
+  await expect(page.locator("canvas.bn-fluid")).toHaveCount(0);
+});
+
+test("fluid dots move, and hold still when motion is reduced", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  await page.waitForTimeout(500);
+  const moving = await dotsPicture(page);
+  await page.waitForTimeout(500);
+  expect(await dotsPicture(page)).not.toBe(moving);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload({ waitUntil: "load" });
+  await page.waitForTimeout(1000);
+  const still = await dotsPicture(page);
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(500);
+  expect(await dotsPicture(page)).toBe(still);
 });

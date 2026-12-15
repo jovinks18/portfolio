@@ -64,7 +64,6 @@ export default function WorkDetail({ params }: WorkDetailProps) {
       </Link>
 
       <header className="bn-tile mt-4 p-6 sm:p-8">
-        <div className="bn-grid absolute inset-0" aria-hidden />
         <div className="relative flex flex-wrap items-start gap-4">
           <Monogram name={item.company} logo={item.logo} size={56} />
           <div className="min-w-0 flex-1">

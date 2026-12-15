@@ -6,7 +6,6 @@ import {
 import Link from "next/link";
 import { SiSubstack } from "react-icons/si";
 import BentoShell from "@/components/bento/BentoShell";
-import CityMap from "@/components/bento/CityMap";
 import ContactTile from "@/components/bento/ContactTile";
 import SchoolBadge from "@/components/bento/SchoolBadge";
 import LocalTime from "@/components/bento/LocalTime";
@@ -17,7 +16,6 @@ import TriageGame from "@/components/bento/TriageGame";
 import Tile, { Arrow, TileBadge } from "@/components/bento/Tile";
 import { formatPostDate, getAllPosts } from "@/lib/blog";
 import { textOn } from "@/lib/lumia";
-import { buildWorldMap } from "@/lib/worldMap";
 import {
   contact,
   experience,
@@ -49,21 +47,19 @@ const socialBrand: Record<string, string> = {
  * 4-column grid of fixed-height rows; below that they stack.
  */
 export default async function Home() {
-  // Newest case studies for the home tile (falls back to any post).
+  // Newest case study for the home tile (falls back to any post).
   const posts = await getAllPosts();
-  const caseStudies = posts.filter((p) => p.tags.includes("case-study"));
-  const latestPosts = (caseStudies.length ? caseStudies : posts).slice(0, 2);
+  const latestPost = posts.find((p) => p.tags.includes("case-study")) ?? posts[0];
 
   const role = experience.items[0];
   const project = projects.items[0];
   const socials = contact.links.filter((l) => l.label in socialIcon);
   const toolList = tools.groups.flatMap((g) => g.items);
   const status = profile.statusChips[profile.statusChips.length - 1];
-  const worldMap = buildWorldMap(places.markers);
 
   return (
-    <BentoShell>
-      <div className="grid grid-cols-1 gap-3 sm:grid-flow-row-dense sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(9,150px)]">
+    <BentoShell tightFooter background="full">
+      <div className="grid grid-cols-1 gap-3 sm:grid-flow-row-dense sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(6,150px)]">
         {/* Intro + chief-of-staff triage game */}
         <Tile className="flex min-h-[460px] flex-col p-6 sm:col-span-2 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:min-h-0">
           <div className="flex items-start justify-between gap-4">
@@ -145,24 +141,18 @@ export default async function Home() {
             Case studies
             <Arrow className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
-          {latestPosts.length === 0 ? (
-            <p className="mt-auto pt-3 text-[13px] text-bn-muted">First one coming soon.</p>
+          {latestPost ? (
+            <Link href={`/blog/${latestPost.slug}`} className="group mt-auto block pt-3">
+              <span className="line-clamp-3 text-[14px] font-medium leading-snug text-bn-fg group-hover:underline group-hover:decoration-[color:var(--bn-faint)] group-hover:underline-offset-[3px]">
+                {latestPost.title}
+              </span>
+              <span className="mt-1 block text-[11px] text-bn-muted">
+                <time dateTime={latestPost.publishedAt}>{formatPostDate(latestPost.publishedAt)}</time> ·{" "}
+                {latestPost.readingMinutes} min read
+              </span>
+            </Link>
           ) : (
-            <ul className="mt-auto grid gap-3 pt-3">
-              {latestPosts.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="group block">
-                    <span className="line-clamp-2 text-[14px] font-medium leading-snug text-bn-fg group-hover:underline group-hover:decoration-[color:var(--bn-faint)] group-hover:underline-offset-[3px]">
-                      {post.title}
-                    </span>
-                    <span className="mt-1 block text-[11px] text-bn-muted">
-                      <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time> ·{" "}
-                      {post.readingMinutes} min read
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-auto pt-3 text-[13px] text-bn-muted">First one coming soon.</p>
           )}
         </Tile>
 
@@ -271,11 +261,6 @@ export default async function Home() {
           <p className="relative flex items-center gap-1.5 px-5 pb-4 text-[15px] font-medium text-bn-fg">
             Projects & toolbox <Arrow className="text-bn-muted" />
           </p>
-        </Tile>
-
-        {/* Across the world */}
-        <Tile className="min-h-[280px] sm:col-span-2 sm:min-h-[380px] lg:col-span-4 lg:col-start-1 lg:row-span-3 lg:row-start-7 lg:min-h-0">
-          <CityMap map={worldMap} places={places.markers} />
         </Tile>
       </div>
     </BentoShell>

@@ -1323,9 +1323,6 @@ html[data-skin="lumia"] .bento-root :is(h1, h2, h3).font-display {
   letter-spacing: -0.02em;
   text-transform: lowercase;
 }
-html[data-skin="lumia"] .bento-root .bn-map {
-  opacity: 0.45;
-}
 html[data-skin="lumia"] .bento-root .bn-tile ::selection {
   background: var(--lumia-on);
   color: var(--lumia-accent);
@@ -1517,4 +1514,58 @@ html[data-skin="lumia"] .bn-live-back {
   padding: 0;
   font-size: inherit;
   border-radius: 0;
+}
+
+/* Site footer: the last tile, with the journey sketch along the bottom. It
+   has its own draw-in, so it skips the Lumia tile entrance. */
+html[data-skin] .bento-root .bn-tile.bn-footer {
+  animation: none;
+}
+/* Entrance animations start off to the right; without this, phones and tablets
+   briefly zoom out to fit them. "clip" keeps sticky elements working. */
+.bento-root {
+  overflow-x: clip;
+}
+html[data-skin="lumia"] .bn-footer .font-display {
+  font-family: inherit;
+  font-weight: 200;
+  text-transform: lowercase;
+}
+.bn-sketch {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1.25rem;
+}
+.bn-sketch::-webkit-scrollbar {
+  display: none;
+}
+.bn-sketch-inner {
+  min-width: 760px;
+}
+.bn-sketch-ink {
+  aspect-ratio: 2000 / 376;
+  background-color: var(--bn-fg);
+  -webkit-mask: url("/footer/journey-sketch.webp") center / 100% 100% no-repeat;
+  mask: url("/footer/journey-sketch.webp") center / 100% 100% no-repeat;
+}
+@media (min-width: 768px) {
+  .bn-sketch-inner {
+    min-width: 0;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .bn-sketch-inner {
+    clip-path: inset(0);
+    transition: clip-path 1.4s cubic-bezier(0.3, 0.2, 0.3, 1);
+  }
+  .bn-sketch[data-draw="waiting"] .bn-sketch-inner {
+    clip-path: inset(0 100% 0 0);
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .bn-sketch-ink {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
 }
