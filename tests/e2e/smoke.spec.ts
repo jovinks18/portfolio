@@ -9,6 +9,7 @@ const internalRoutes = [
   "/blog",
   "/blog/cutting-aircraft-turnaround-fde-case-study",
   "/blog/solving-homelessness-sf-fde-case-study",
+  "/blog/pm-behavioral-interview-what-strong-answers-look-like",
   "/projects",
   "/home",
   "/minimal",
@@ -406,7 +407,8 @@ test("blog lists the first post and renders its table and code block", async ({ 
   await expect(card).toBeVisible();
   await expect(card).toContainText("Dec 14, 2026");
   await expect(card).toContainText("case-study");
-  await expect(page.locator("main ol > li").first()).toContainText("Three Recommendations for the Mayor");
+  await expect(page.locator("main ol > li").first()).toContainText("Six Behavioral PM Interview Questions");
+  await expect(page.locator("main ol > li").nth(1)).toContainText("Three Recommendations for the Mayor");
 
   await card.click();
   await expect(page).toHaveURL(/\/blog\/cutting-aircraft-turnaround-fde-case-study$/, { timeout: 20_000 });
@@ -476,18 +478,23 @@ test("fluid dots sit behind pages, except education which has its map", async ({
   await expect(page.locator("canvas.bn-fluid")).toHaveCount(0);
 });
 
-test("fluid dots move, and hold still when motion is reduced", async ({ page }) => {
-  await page.goto("/", { waitUntil: "load" });
-  await page.waitForTimeout(500);
+test("fluid dots move", async ({ page }) => {
+  // Only the canvas matters here; the page's "load" waits on third-party embeds.
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  // The canvas is in the HTML before the page wakes up, so keep looking for a change.
+  const first = await dotsPicture(page);
+  await expect.poll(() => dotsPicture(page), { timeout: 20_000 }).not.toBe(first);
   const moving = await dotsPicture(page);
-  await page.waitForTimeout(500);
-  expect(await dotsPicture(page)).not.toBe(moving);
+  await expect.poll(() => dotsPicture(page), { timeout: 5_000 }).not.toBe(moving);
+});
 
+test("fluid dots hold still when motion is reduced", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload({ waitUntil: "load" });
-  await page.waitForTimeout(1000);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const blank = await dotsPicture(page);
+  await expect.poll(() => dotsPicture(page), { timeout: 20_000 }).not.toBe(blank);
   const still = await dotsPicture(page);
   await page.mouse.wheel(0, 300);
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(800);
   expect(await dotsPicture(page)).toBe(still);
 });

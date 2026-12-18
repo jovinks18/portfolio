@@ -47,17 +47,17 @@ function A({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">) {
 
 export const mdxComponents: MDXComponents = {
   h1: ({ children, ...p }) => (
-    <h2 {...p} className="mt-12 font-display text-2xl tracking-tight text-bn-fg">
+    <h2 {...p} className="bn-post-heading mt-12 font-display text-2xl font-semibold tracking-tight text-bn-fg">
       {children}
     </h2>
   ),
   h2: ({ children, ...p }) => (
-    <h2 id={anchor(children)} {...p} className="mt-12 scroll-mt-24 font-display text-2xl tracking-tight text-bn-fg">
+    <h2 id={anchor(children)} {...p} className="bn-post-heading mt-12 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-bn-fg">
       {children}
     </h2>
   ),
   h3: ({ children, ...p }) => (
-    <h3 id={anchor(children)} {...p} className="mt-8 scroll-mt-24 font-display text-lg tracking-tight text-bn-fg">
+    <h3 id={anchor(children)} {...p} className="bn-post-heading mt-8 scroll-mt-24 font-display text-lg font-semibold tracking-tight text-bn-fg">
       {children}
     </h3>
   ),

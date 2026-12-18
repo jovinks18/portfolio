@@ -1323,6 +1323,13 @@ html[data-skin="lumia"] .bento-root :is(h1, h2, h3).font-display {
   letter-spacing: -0.02em;
   text-transform: lowercase;
 }
+/* Headings inside a post stay bold and keep their capitals, so they stand
+   apart from the paragraphs around them. Page titles keep the Metro look. */
+html[data-skin="lumia"] .bento-root :is(h2, h3).bn-post-heading {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
 html[data-skin="lumia"] .bento-root .bn-tile ::selection {
   background: var(--lumia-on);
   color: var(--lumia-accent);
