@@ -10,6 +10,7 @@ const internalRoutes = [
   "/blog/cutting-aircraft-turnaround-fde-case-study",
   "/blog/solving-homelessness-sf-fde-case-study",
   "/blog/pm-behavioral-interview-what-strong-answers-look-like",
+  "/blog/skills-vs-subagents-claude-code",
   "/projects",
   "/home",
   "/minimal",
@@ -293,7 +294,7 @@ test("work timeline lists the most recent role first", async ({ page }) => {
 
 test("music tile shows the first playlist song with a play button", async ({ page }) => {
   await page.goto("/", { waitUntil: "load" });
-  await expect(page.getByText("Tere Bin", { exact: true })).toBeVisible();
+  await expect(page.getByText("Instant Crush", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play", exact: true })).toBeVisible();
   await expect(page.getByText("On repeat", { exact: true })).toBeVisible();
 });
@@ -407,8 +408,9 @@ test("blog lists the first post and renders its table and code block", async ({ 
   await expect(card).toBeVisible();
   await expect(card).toContainText("Dec 14, 2026");
   await expect(card).toContainText("case-study");
-  await expect(page.locator("main ol > li").first()).toContainText("Six Behavioral PM Interview Questions");
-  await expect(page.locator("main ol > li").nth(1)).toContainText("Three Recommendations for the Mayor");
+  await expect(page.locator("main ol > li").first()).toContainText("Skills vs. Subagents in Claude Code");
+  await expect(page.locator("main ol > li").nth(1)).toContainText("Six Behavioral PM Interview Questions");
+  await expect(page.locator("main ol > li").nth(2)).toContainText("Three Recommendations for the Mayor");
 
   await card.click();
   await expect(page).toHaveURL(/\/blog\/cutting-aircraft-turnaround-fde-case-study$/, { timeout: 20_000 });

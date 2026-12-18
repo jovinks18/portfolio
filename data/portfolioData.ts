@@ -688,7 +688,7 @@ export type Song = {
    and add a line below. Videos whose owners turned off embedding are skipped. */
 export const music: { playlist: Song[] } = {
   playlist: [
-    { id: "3fJJqky1n4U", title: "Tere Bin", artist: "Ahadadream & Nusrat Fateh Ali Khan" },
+    { id: "a5uQMwRMHcs", title: "Instant Crush", artist: "Daft Punk ft. Julian Casablancas" },
   ],
 };
 

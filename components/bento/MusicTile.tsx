@@ -55,13 +55,27 @@ export default function MusicTile() {
       </div>
 
       <div className="mt-auto flex items-center gap-3 pt-3">
-        <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-bn-line bg-bn-raised">
+        <a
+          href={`https://www.youtube.com/watch?v=${m.song.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Watch the ${m.song.title} video on YouTube`}
+          className="group/vid relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-bn-line bg-bn-raised"
+        >
           <img
             src={songCover(m.song)}
             alt=""
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover/vid:scale-105"
           />
-        </span>
+          <span
+            aria-hidden
+            className="absolute bottom-0.5 right-0.5 grid h-3.5 w-5 place-items-center rounded-[4px] bg-[#ff0033] text-white opacity-90 transition-opacity group-hover/vid:opacity-100"
+          >
+            <svg viewBox="0 0 16 16" width="6" height="6" fill="currentColor">
+              <path d="M4 2.5v11l9-5.5-9-5.5Z" />
+            </svg>
+          </span>
+        </a>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[14px] font-medium leading-snug text-bn-fg">{m.song.title}</span>
           <span className="block truncate text-xs text-bn-muted">{m.song.artist}</span>

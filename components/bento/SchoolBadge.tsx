@@ -6,10 +6,11 @@
  * /public/schools/*-mark.png are knocked out from the school logos; SKKU keeps
  * its green leaf, as in its reverse logo. LPU is the sun disc from the seal in
  * its official logo (lpu.in/images/logo/lpu-logo.svg), kept in orange on
- * LPU's black. Schools without a mark file get a lettermark.
+ * LPU's black. Berkeley shows the white UC Berkeley wordmark from
+ * brand.berkeley.edu on Berkeley Blue, with Haas on the back. Schools without a mark file get a lettermark.
  */
 const marks: Record<string, { bg: string; short: string; src?: string; text?: string; width?: number }> = {
-  "UC Berkeley Haas": { bg: "#14284B", short: "Haas", src: "/schools/haas-mark.png", width: 0.8 },
+  "UC Berkeley Haas": { bg: "#002676", short: "Haas", src: "/schools/berkeley-mark.svg", width: 0.82 },
   "EDHEC Business School": { bg: "#5C1836", short: "EDHEC", src: "/schools/edhec-mark.png", width: 0.72 },
   "SKKU GSB": { bg: "#004483", short: "SKKU", src: "/schools/skku-mark.png", width: 0.7 },
   "Lovely Professional University": { bg: "#231F20", short: "LPU", src: "/schools/lpu-mark.png", width: 0.74 },

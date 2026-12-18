@@ -1,0 +1,83 @@
+---
+title: "Skills vs. Subagents in Claude Code: When to Use Which"
+publishedAt: "2026-12-18"
+summary: "Skills tell Claude what to do and how to do it. Subagents give the work its own space to run. A simple mental model, with examples, for choosing between them."
+author: "Jovin"
+tags: ["claude-code", "ai-agents", "automation"]
+---
+
+![Sketch: a skill loads into your main conversation, while a subagent works in its own context window and can use skills too](/blog/skills-vs-subagents-sketch.webp)
+
+## The short version
+
+- A **skill** is a recipe: a `SKILL.md` file with instructions for a specific job. It loads into your current conversation when it is relevant, or when you call it with a slash command.
+- A **subagent** is a separate worker: it runs in its own context window, with its own instructions and tool access, takes a task, and hands back only the result.
+
+Or in one line: **skills define what to do and how. Subagents define where the work happens.** They are not competitors. A subagent can use skills.
+
+## Skills: reusable instructions you stay close to
+
+A skill is a folder with a `SKILL.md` file inside, usually stored in `.claude/skills/` in a project or `~/.claude/skills/` for all your projects. The file has a short description and then the instructions.
+
+Claude reads the description to decide when the skill is relevant and loads it automatically. You can also call it directly, for example with `/title-gen`. Either way, the instructions land **in your current conversation**, so you see the output, react to it, and steer.
+
+That makes skills the right fit when:
+
+- The job repeats, but the **input changes** every time
+- You want to **review and adjust** the output
+- The result depends on context that is already in the conversation
+
+**Example: a title generation skill.** Give it a video topic, and it checks search and trend signals and writes titles in two styles: one for browsing feeds and one for search. Every run needs a new topic from you, and you will probably pick, edit, and combine the suggestions. That back and forth is exactly what a skill is good for.
+
+## Subagents: delegated work in its own space
+
+A subagent is a Markdown file in `.claude/agents/` with a name, a description, an optional list of allowed tools, and a system prompt. Claude reads the description to decide when to hand off a task, or you can ask for a subagent by name.
+
+The key difference is **isolation**. A subagent does not see your conversation history. It works in a separate context window, uses only the tools it has been given, and returns a summary. Your main conversation stays clean: no pages of search results or file dumps, just the answer.
+
+That makes subagents the right fit when:
+
+- The task is **self-contained** and needs little input from you
+- It produces a lot of intermediate noise you do not need to see
+- You want to **restrict tools**, for example a reviewer that can read files but not edit them
+
+**Example: a weekly growth report.** A YouTube growth subagent pulls channel performance, scans competitor channels, and checks trend signals, then writes one report. You do not need to give it a topic or watch it work. You just want the result.
+
+## The meeting notes test
+
+A simple way to decide:
+
+- **"Send me clean notes after every meeting."** Same job every time, little input, you just want the output. That is subagent territory.
+- **"Turn these notes into a deck for the finance team."** The audience changes, the emphasis changes, and you will want to review and tweak it. That is a skill, run where you can steer it.
+
+Ask yourself: **do I need to be in the loop while this runs?** If yes, use a skill in your conversation. If no, delegate it to a subagent.
+
+## One correction to a common explanation
+
+Many explanations describe agents as the "autonomous" option and skills as the "manual" one. That is not quite right, and it leads to confusing setups.
+
+- **Both can be triggered automatically.** Claude matches skills and subagents to your request using their descriptions.
+- **Neither one schedules itself.** A "weekly" agent still needs something to start it, whether that is you, a scheduled task, or a script.
+- **The real difference is context.** A skill shares your conversation. A subagent gets its own.
+
+## Using them together
+
+The strongest setups combine both. Write the recipes as skills, then give a subagent the skills it needs. A subagent can preload skills when it starts, or pick them up as needed. That way the "how" lives in one place, and you can reuse it either in your own conversation or in a delegated run.
+
+For the YouTube example, that means:
+
+1. A `title-gen` skill you use directly when planning a video
+2. A `weekly-report` skill that defines what a good growth report contains
+3. A `youtube-growth` subagent that runs the report in its own context, using that skill
+
+## Summary
+
+| | Skill | Subagent |
+|---|---|---|
+| What it is | Reusable instructions (`SKILL.md`) | A separate worker with its own prompt and tools |
+| Where it runs | In your current conversation | In its own context window |
+| Best for | Repeated jobs with changing input you want to steer | Self-contained tasks where you only need the result |
+| Your role | In the loop | Hands off until the result comes back |
+| Works with the other? | Can be used by subagents | Can load skills |
+
+Start with skills. When a skill keeps producing work you do not need to watch, give it a subagent.
