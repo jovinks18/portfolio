@@ -11,6 +11,7 @@ const internalRoutes = [
   "/blog/solving-homelessness-sf-fde-case-study",
   "/blog/pm-behavioral-interview-what-strong-answers-look-like",
   "/blog/skills-vs-subagents-claude-code",
+  "/blog/gtm-alpha-three-laws-case-study",
   "/projects",
   "/home",
   "/minimal",
@@ -408,9 +409,10 @@ test("blog lists the first post and renders its table and code block", async ({ 
   await expect(card).toBeVisible();
   await expect(card).toContainText("Dec 14, 2026");
   await expect(card).toContainText("case-study");
-  await expect(page.locator("main ol > li").first()).toContainText("Skills vs. Subagents in Claude Code");
-  await expect(page.locator("main ol > li").nth(1)).toContainText("Six Behavioral PM Interview Questions");
-  await expect(page.locator("main ol > li").nth(2)).toContainText("Three Recommendations for the Mayor");
+  await expect(page.locator("main ol > li").first()).toContainText("GTM Alpha: The Three Laws");
+  await expect(page.locator("main ol > li").nth(1)).toContainText("Skills vs. Subagents in Claude Code");
+  await expect(page.locator("main ol > li").nth(2)).toContainText("Six Behavioral PM Interview Questions");
+  await expect(page.locator("main ol > li").nth(3)).toContainText("Three Recommendations for the Mayor");
 
   await card.click();
   await expect(page).toHaveURL(/\/blog\/cutting-aircraft-turnaround-fde-case-study$/, { timeout: 20_000 });
@@ -437,9 +439,10 @@ test("home shows the latest case study instead of the resume tile", async ({ pag
   await expect(main.getByRole("link", { name: /Case studies/i })).toHaveAttribute("href", "/blog");
   // Only the newest one is on the tile.
   await expect(main.getByRole("link", { name: /Cutting Aircraft Turnaround/i })).toHaveCount(0);
-  await expect(main.getByRole("link", { name: /Three Recommendations for the Mayor/i })).toHaveAttribute(
+  await expect(main.getByRole("link", { name: /Three Recommendations for the Mayor/i })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /GTM Alpha/i })).toHaveAttribute(
     "href",
-    "/blog/solving-homelessness-sf-fde-case-study",
+    "/blog/gtm-alpha-three-laws-case-study",
   );
   await expect(main.getByText("Across the world")).toHaveCount(0);
   await expect(main.getByRole("link", { name: /Résumé/ })).toHaveCount(0);
