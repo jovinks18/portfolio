@@ -1,0 +1,93 @@
+---
+title: "Go-to-Market, Built Like a Product: Lessons from Vercel"
+publishedAt: "2026-12-20"
+summary: "How Vercel rethinks go-to-market for the AI era: a wider definition of GTM, agents that draft while humans decide, a buying experience designed like a product, and sharper segmentation."
+author: "Jovin"
+tags: ["case-study", "go-to-market", "gtm-engineering"]
+---
+
+![Doodle in four panels: GTM is everyone who touches the customer; agents draft and humans decide; buying should feel like a product; a sharper ICP and smart build-versus-buy choices](/blog/gtm-as-a-product-sketch.webp)
+
+This case study is based on a podcast interview with Vercel's COO, who previously led go-to-market teams at Stripe and Google. The ideas and examples come from the interview. The structure, the takeaways and the pushback at the end are mine.
+
+## The big idea
+
+Most companies treat go-to-market as a funnel to be filled and a pitch to be delivered. The approach described here treats it the way a good team treats a product: designed around the user, built on systems, improved through iteration, and useful even to people who never pay.
+
+There are five parts to it.
+
+## 1. GTM is everyone who touches the customer
+
+Go-to-market is usually shorthand for marketing and sales. The wider definition here covers **any function that touches a customer or drives revenue**: sales engineering, customer success, support and partnerships as well.
+
+This matters more now because AI is changing products faster than customers can keep up. A GTM team's job shifts from selling a fixed product to acting as a **consultant**: helping customers understand what has changed, rethink their workflows, and actually adopt new technology.
+
+**Takeaway:** if a function talks to customers, it shapes how you win and keep them, and it belongs in the GTM conversation.
+
+## 2. Agents draft, humans decide
+
+The data-driven groundwork started earlier. At Stripe, a targeting effort called Project Rosalind used data to decide which accounts to go after. At Vercel, that idea has grown into a dedicated role: the **GTM engineer**.
+
+How Vercel approaches it:
+
+- **Hire from sales engineering first.** The first GTM engineers came from people who already understood both the product and the sales process.
+- **Encode repeatable work into agents.** GTM engineers take workflows that humans do over and over and turn them into AI agents.
+- **Start with inbound, then outbound.** Inbound workflows are more legible: someone has already raised their hand, so the agent's job is clearer and easier to judge. Outbound comes later.
+- **Keep a human in the loop.** Agents research the lead and draft the response. A person reviews, edits and sends. Quality stays high, and the team learns where the agent falls short.
+
+**Takeaway:** don't start by automating the hardest, fuzziest part of sales. Start where the job is well defined, and let people stay in charge of what goes out.
+
+## 3. Build versus buy
+
+Vercel builds many of its own GTM agents. One example is a deal and lost-opportunity bot that reads call transcripts from Gong and threads in Slack to work out why deals were won or lost.
+
+The reasoning:
+
+- **Your context is the advantage.** The most valuable inputs, your own calls, conversations and customer history, are unique to you. Generic tools can't take full advantage of them.
+- **Custom agents are now fast and cheap to build.** What used to take a team months can be stood up quickly.
+- **Buy for the standard work.** Off-the-shelf tools still make sense where your process looks like everyone else's.
+
+**Takeaway:** build where your workflow is your secret sauce. Buy where it isn't.
+
+## 4. Make buying feel like a product
+
+This is the most practical section of the interview.
+
+**Replace interrogation with collaboration.** Traditional discovery calls feel like a quiz: the seller asks questions, the buyer answers. A better format is to work on the customer's problem together, for example an architecture whiteboarding session where both sides sketch the current setup and where it could go.
+
+**Deliver value at every touchpoint, whether or not they buy.** Every conversation should leave the prospect better off. Vercel does this by sharing real insight: benchmarking a prospect's site performance against competitors, or giving guidance on how to show up in AI-generated answers.
+
+**Listen more than you talk.** The best calls are driven by what the customer cares about, not by the slide deck.
+
+**Remember why people buy.** Most buyers are not chasing upside. They are trying to **reduce risk and avoid pain**. A pitch about what could go wrong without you often lands harder than one about what could go right with you.
+
+## 5. Sharper segmentation, closer to product
+
+### Segment beyond company size
+
+Headcount and revenue are a blunt way to segment. The approach here layers in signals that say more about the actual opportunity:
+
+- **Growth and consumption signals**, such as how much web traffic a company's site gets
+- **Business model**, since an ecommerce company and a SaaS company buy for different reasons
+- **Workload type**, meaning what they actually run on the platform
+
+The advice is to keep an initial ICP to **around three clear attributes**. More than that, and the definition becomes too fuzzy for anyone to act on.
+
+### Align with product and engineering
+
+GTM works best when the team has real product depth and shares customer signals with product and engineering, so feedback from the field shapes the roadmap and the roadmap shapes what the field sells.
+
+### Balance self-serve and enterprise
+
+Product-led growth and enterprise sales are not rivals. The packaging should let a buyer start on their own without friction, then grow into an enterprise relationship when they need it.
+
+## Where I would push back
+
+- **"Build is cheap" is easier to say when you sell the platform.** Vercel builds its internal agents on its own stack, so the cost and speed of building is close to ideal. A company without that in-house expertise or infrastructure should weigh maintenance and ownership costs more carefully before choosing to build.
+- **Human-in-the-loop has a cost too.** Reviewing every draft keeps quality high, but it can quietly cap how much the agents save. The goal should be to track edit rates and gradually give the agent more autonomy where it has earned it, not to review everything forever.
+- **Value at every touchpoint takes real expertise.** Benchmarks and architecture sessions only work if the team can give advice that is genuinely better than what the buyer could find on their own. Without that depth, it turns back into a pitch with extra steps.
+- **Three attributes is a starting point, not a rule.** A tight ICP helps a team focus, but it should be tested against closed deals and revisited as the data comes in.
+
+## Summary
+
+The common thread is to treat go-to-market as a product. Define it around everyone the customer meets. Build systems that let agents handle the repeatable work while people own the judgment. Design the buying experience so it is useful on its own. Segment with signals that actually predict fit. The companies that do this well do not just sell better. They become the vendor buyers want to talk to.

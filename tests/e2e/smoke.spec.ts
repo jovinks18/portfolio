@@ -12,6 +12,7 @@ const internalRoutes = [
   "/blog/pm-behavioral-interview-what-strong-answers-look-like",
   "/blog/skills-vs-subagents-claude-code",
   "/blog/gtm-alpha-three-laws-case-study",
+  "/blog/gtm-built-like-a-product",
   "/projects",
   "/home",
   "/minimal",
@@ -409,10 +410,11 @@ test("blog lists the first post and renders its table and code block", async ({ 
   await expect(card).toBeVisible();
   await expect(card).toContainText("Dec 14, 2026");
   await expect(card).toContainText("case-study");
-  await expect(page.locator("main ol > li").first()).toContainText("GTM Alpha: The Three Laws");
-  await expect(page.locator("main ol > li").nth(1)).toContainText("Skills vs. Subagents in Claude Code");
-  await expect(page.locator("main ol > li").nth(2)).toContainText("Six Behavioral PM Interview Questions");
-  await expect(page.locator("main ol > li").nth(3)).toContainText("Three Recommendations for the Mayor");
+  await expect(page.locator("main ol > li").first()).toContainText("Go-to-Market, Built Like a Product");
+  await expect(page.locator("main ol > li").nth(1)).toContainText("GTM Alpha: The Three Laws");
+  await expect(page.locator("main ol > li").nth(2)).toContainText("Skills vs. Subagents in Claude Code");
+  await expect(page.locator("main ol > li").nth(3)).toContainText("Six Behavioral PM Interview Questions");
+  await expect(page.locator("main ol > li").nth(4)).toContainText("Three Recommendations for the Mayor");
 
   await card.click();
   await expect(page).toHaveURL(/\/blog\/cutting-aircraft-turnaround-fde-case-study$/, { timeout: 20_000 });
@@ -440,9 +442,10 @@ test("home shows the latest case study instead of the resume tile", async ({ pag
   // Only the newest one is on the tile.
   await expect(main.getByRole("link", { name: /Cutting Aircraft Turnaround/i })).toHaveCount(0);
   await expect(main.getByRole("link", { name: /Three Recommendations for the Mayor/i })).toHaveCount(0);
-  await expect(main.getByRole("link", { name: /GTM Alpha/i })).toHaveAttribute(
+  await expect(main.getByRole("link", { name: /GTM Alpha/i })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /Built Like a Product/i })).toHaveAttribute(
     "href",
-    "/blog/gtm-alpha-three-laws-case-study",
+    "/blog/gtm-built-like-a-product",
   );
   await expect(main.getByText("Across the world")).toHaveCount(0);
   await expect(main.getByRole("link", { name: /Résumé/ })).toHaveCount(0);
@@ -496,8 +499,13 @@ test("fluid dots move", async ({ page }) => {
 test("fluid dots hold still when motion is reduced", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  const blank = await dotsPicture(page);
-  await expect.poll(() => dotsPicture(page), { timeout: 20_000 }).not.toBe(blank);
+  // A fast page may have drawn the dots already, so look for ink, not for a change.
+  const drawn = () =>
+    page.locator("canvas.bn-fluid").evaluate((el) => {
+      const c = el as HTMLCanvasElement;
+      return c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0);
+    });
+  await expect.poll(drawn, { timeout: 20_000 }).toBe(true);
   const still = await dotsPicture(page);
   await page.mouse.wheel(0, 300);
   await page.waitForTimeout(800);
