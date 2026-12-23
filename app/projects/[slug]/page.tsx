@@ -53,7 +53,7 @@ export default function ProjectDetail({ params }: ProjectDetailProps) {
       <header className="bn-tile mt-4 p-6 sm:p-8">
         <div className="bn-grid absolute inset-0" aria-hidden />
         <div className="relative flex flex-wrap items-center gap-4">
-          <ProjectIcon emoji={p.emoji} tone={p.tone} size={56} />
+          <ProjectIcon slug={p.slug} tone={p.tone} size={56} />
           <div className="min-w-0 flex-1">
             <p className="text-xs text-bn-muted">Project</p>
             <h1 className="mt-1 font-display text-3xl tracking-tight text-bn-fg sm:text-4xl">{p.name}</h1>

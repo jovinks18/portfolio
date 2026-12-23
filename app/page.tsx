@@ -197,7 +197,7 @@ export default async function Home() {
               {project.tools[1]}
             </span>
             <span className="transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transform-none">
-              <ProjectIcon emoji={project.emoji} tone={project.tone} size={60} />
+              <ProjectIcon slug={project.slug} tone={project.tone} size={60} />
             </span>
           </div>
           <p className="relative flex items-center gap-1.5 text-[15px] font-medium text-bn-fg">

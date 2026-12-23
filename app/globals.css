@@ -1362,6 +1362,10 @@ html[data-skin="lumia"] .bento-root nav[aria-label="Primary"] a {
 /* Pivot: the experience tabs as a Windows Phone pivot header. Big lowercase
    company names; the ones not selected are dimmed (still 3:1 or better,
    which large text needs). */
+/* The per-project tint only suits the neutral Classic tiles. */
+html[data-skin="lumia"] .bento-root .bn-project-icon {
+  background-color: var(--bn-raised) !important;
+}
 html[data-skin="lumia"] .bento-root .bn-pivot {
   display: flex;
   gap: 1.75rem;
@@ -1385,7 +1389,7 @@ html[data-skin="lumia"] .bento-root .bn-pivot-hide {
   display: none;
 }
 html[data-skin="lumia"] .bento-root .bn-pivot-name {
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-size: clamp(1.75rem, 4.5vw, 2.25rem);
   font-weight: 300;
   line-height: 1.15;
   letter-spacing: -0.02em;

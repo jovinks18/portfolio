@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project, Tone } from "@/data/portfolioData";
+import { fallbackIcon, projectIcons } from "./icons";
 import { Arrow } from "./Tile";
 
 /** Accent colour per tone, used for project icon squares. */
@@ -12,20 +13,15 @@ export const toneHex: Record<Tone, string> = {
   neutral: "#8A8479",
 };
 
-export function ProjectIcon({ emoji, tone, size = 44 }: { emoji: string; tone: Tone; size?: number }) {
-  const c = toneHex[tone];
+export function ProjectIcon({ slug, tone, size = 44 }: { slug: string; tone: Tone; size?: number }) {
+  const Icon = projectIcons[slug] ?? fallbackIcon;
   return (
     <span
       aria-hidden
-      className="grid shrink-0 place-items-center rounded-xl border border-bn-line"
-      style={{
-        width: size,
-        height: size,
-        fontSize: size * 0.48,
-        background: `${c}33`,
-      }}
+      className="bn-project-icon grid shrink-0 place-items-center rounded-xl border border-bn-line text-bn-fg"
+      style={{ width: size, height: size, backgroundColor: `${toneHex[tone]}33` }}
     >
-      {emoji}
+      <Icon size={size * 0.48} strokeWidth={1.75} />
     </span>
   );
 }
@@ -41,7 +37,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       href={`/projects/${project.slug}`}
       className="bn-tile group flex gap-3.5 p-4 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-[color:var(--bn-faint)] motion-reduce:hover:translate-y-0"
     >
-      <ProjectIcon emoji={project.emoji} tone={project.tone} />
+      <ProjectIcon slug={project.slug} tone={project.tone} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="flex items-center gap-1.5 text-[15px] font-medium text-bn-fg">
           {project.name}

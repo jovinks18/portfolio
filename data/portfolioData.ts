@@ -199,6 +199,42 @@ export const experience = {
       ],
     },
     {
+      company: "DRC Group",
+      role: "Director - Operations",
+      emoji: "🍃",
+      tone: "sage" as Tone,
+      slug: "drc-group",
+      logo: "", // no logo file yet, so it shows a monogram
+      dates: "Jul 2022–Aug 2023",
+      period: "Jul 2022–Aug 2023 · The Nilgiris, India",
+      summary: "20% shorter time to sale · ₹195/kg average price · 80-person workforce",
+      about:
+        "DRC Group manages two tea factories in Ooty, Tamil Nadu, alongside agriculture and floriculture. I ran operations for the tea factories straight out of graduation.",
+      tags: [
+        "Operations",
+        "Distribution Partnerships",
+        "Logistics",
+        "Auction Sales",
+        "Budgeting",
+        "Working Capital",
+        "Compliance",
+        "Workforce Planning",
+        "Team Leadership",
+      ],
+      details: [
+        "Onboarded three interstate distribution partners and coordinated logistics.",
+        "Managed Coonoor auction sales for 70% of estate output and oversaw monthly production of finished tea.",
+        "Owned budgeting, seasonal working capital, and audit preparation for a ₹5–8 crore annual revenue business.",
+        "Coordinated workforce planning, labor allocation, and grievance resolution across an 80-person estate workforce, directly leading a 20-person farm and factory team within it.",
+      ],
+      impact: [
+        "Reduced time to sale by 20% through three new interstate distribution partners, improving seasonal working capital management.",
+        "Achieved an average realized price of ₹195/kg on Coonoor auction sales.",
+        "Oversaw production of 40,000–60,000 kg of finished tea per month.",
+        "Maintained regulatory compliance with zero penalties.",
+      ],
+    },
+    {
       company: "Zolostays",
       role: "Product Intern",
       emoji: "🏠",

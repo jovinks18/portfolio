@@ -19,6 +19,7 @@ const internalRoutes = [
   "/work/legali-ai",
   "/work/ab-inbev",
   "/work/maki-people",
+  "/work/drc-group",
   "/work/zolostays",
 ];
 
@@ -49,6 +50,15 @@ const experienceEntries = [
     period: "Jul 2024–Jan 2025 · Paris, France",
     dates: "Jul 2024–Jan 2025",
     summary: "7 enterprise accounts · 95% on-time go-live · 6 product improvements",
+  },
+  {
+    route: "/work/drc-group",
+    company: "DRC Group",
+    role: "Director - Operations",
+    displayRole: "Director - Operations",
+    period: "Jul 2022–Aug 2023 · The Nilgiris, India",
+    dates: "Jul 2022–Aug 2023",
+    summary: "20% shorter time to sale · ₹195/kg average price · 80-person workforce",
   },
   {
     route: "/work/zolostays",
@@ -510,4 +520,14 @@ test("fluid dots hold still when motion is reduced", async ({ page }) => {
   await page.mouse.wheel(0, 300);
   await page.waitForTimeout(800);
   expect(await dotsPicture(page)).toBe(still);
+});
+
+test("projects and toolbox use line icons, one for each, and no emojis", async ({ page }) => {
+  await page.goto("/projects");
+  const icons = page.locator("main .bn-project-icon");
+  expect(await icons.count()).toBeGreaterThan(0);
+  const shapes = await icons.evaluateAll((els) => els.map((el) => el.querySelector("svg")?.innerHTML ?? ""));
+  // A repeat would mean a project is missing its own icon.
+  expect(new Set(shapes).size).toBe(shapes.length);
+  expect(await page.locator("main").innerText()).not.toMatch(new RegExp("[\\u{1F300}-\\u{1FAFF}\\u2728]", "u"));
 });

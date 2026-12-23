@@ -16,7 +16,7 @@ export default function WorkPage() {
         as="h1"
         kicker="Career"
         title="Work"
-        lead="Customer success, product, BI, and operations — across startups and a global enterprise."
+        lead="Tea, beer, hiring software, legal AI. Four very different businesses, one habit: find where the work gets stuck, fix it, and make the fix stick."
       />
 
       <section aria-labelledby="experience-heading" className="mt-12">
