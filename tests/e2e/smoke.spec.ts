@@ -13,6 +13,7 @@ const internalRoutes = [
   "/blog/skills-vs-subagents-claude-code",
   "/blog/gtm-alpha-three-laws-case-study",
   "/blog/gtm-built-like-a-product",
+  "/blog/eleven-star-experience-case-study",
   "/projects",
   "/home",
   "/minimal",
@@ -420,11 +421,12 @@ test("blog lists the first post and renders its table and code block", async ({ 
   await expect(card).toBeVisible();
   await expect(card).toContainText("Dec 14, 2026");
   await expect(card).toContainText("case-study");
-  await expect(page.locator("main ol > li").first()).toContainText("Go-to-Market, Built Like a Product");
-  await expect(page.locator("main ol > li").nth(1)).toContainText("GTM Alpha: The Three Laws");
-  await expect(page.locator("main ol > li").nth(2)).toContainText("Skills vs. Subagents in Claude Code");
-  await expect(page.locator("main ol > li").nth(3)).toContainText("Six Behavioral PM Interview Questions");
-  await expect(page.locator("main ol > li").nth(4)).toContainText("Three Recommendations for the Mayor");
+  await expect(page.locator("main ol > li").first()).toContainText("The 11-Star Experience");
+  await expect(page.locator("main ol > li").nth(1)).toContainText("Go-to-Market, Built Like a Product");
+  await expect(page.locator("main ol > li").nth(2)).toContainText("GTM Alpha: The Three Laws");
+  await expect(page.locator("main ol > li").nth(3)).toContainText("Skills vs. Subagents in Claude Code");
+  await expect(page.locator("main ol > li").nth(4)).toContainText("Six Behavioral PM Interview Questions");
+  await expect(page.locator("main ol > li").nth(5)).toContainText("Three Recommendations for the Mayor");
 
   await card.click();
   await expect(page).toHaveURL(/\/blog\/cutting-aircraft-turnaround-fde-case-study$/, { timeout: 20_000 });
@@ -453,9 +455,10 @@ test("home shows the latest case study instead of the resume tile", async ({ pag
   await expect(main.getByRole("link", { name: /Cutting Aircraft Turnaround/i })).toHaveCount(0);
   await expect(main.getByRole("link", { name: /Three Recommendations for the Mayor/i })).toHaveCount(0);
   await expect(main.getByRole("link", { name: /GTM Alpha/i })).toHaveCount(0);
-  await expect(main.getByRole("link", { name: /Built Like a Product/i })).toHaveAttribute(
+  await expect(main.getByRole("link", { name: /Built Like a Product/i })).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /11-Star Experience/i })).toHaveAttribute(
     "href",
-    "/blog/gtm-built-like-a-product",
+    "/blog/eleven-star-experience-case-study",
   );
   await expect(main.getByText("Across the world")).toHaveCount(0);
   await expect(main.getByRole("link", { name: /Résumé/ })).toHaveCount(0);
